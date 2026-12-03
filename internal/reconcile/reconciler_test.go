@@ -1258,6 +1258,22 @@ func TestApplyCreateErrors(t *testing.T) {
 		}
 	})
 
+	t.Run("UpdateDomain allow adopts unmanaged entry", func(t *testing.T) {
+		mock := newMockAPI()
+		mock.domains["allow/exact"] = []pihole.APIDomain{{ID: 5, Domain: "good.com", Comment: "manually added"}}
+		cfg := &config.Config{Allow: []config.AllowEntry{{Domain: "good.com"}}}
+		report, err := Apply(makeRT(cfg, target), mock, makeOpts(marker))
+		if err != nil {
+			t.Fatalf("Apply error: %v", err)
+		}
+		if len(report.Errors) != 0 {
+			t.Errorf("expected no errors, got %v", report.Errors)
+		}
+		if len(mock.updatedDomains) != 1 || mock.updatedDomains[0] != "allow/exact:good.com" {
+			t.Errorf("expected allow domain updated, got %v", mock.updatedDomains)
+		}
+	})
+
 	t.Run("AddDNSRecord error", func(t *testing.T) {
 		mock := newMockAPI()
 		mock.addDNSErr = errors.New("fail")

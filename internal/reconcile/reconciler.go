@@ -338,6 +338,13 @@ func Apply(rt *config.ResolvedTarget, api PiholeAPI, opts ReconcileOptions) (*Ap
 				report.Errors = append(report.Errors, itemErr("allow", "add", entry.Key, err))
 			}
 		}
+		for _, entry := range kindDiff.Updates {
+			if err := retryWrite(rt.Name, "update allow/"+kind, func() error {
+				return api.UpdateDomain("allow", kind, entry.Key, marker, nil)
+			}); err != nil {
+				report.Errors = append(report.Errors, itemErr("allow", "update", entry.Key, err))
+			}
+		}
 		if keys := collectKeys(kindDiff.Deletes); len(keys) > 0 {
 			if err := api.DeleteDomains(keys); err != nil && !pihole.IsNotFound(err) {
 				report.Errors = append(report.Errors, batchErr("allow", len(keys), err))
