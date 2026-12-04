@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/st0o0/forseti/compare/v0.2.1...v0.2.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* **pihole:** pass type and kind in domain batch delete for Pi-hole v6 API ([115bf42](https://github.com/st0o0/forseti/commit/115bf42cb0f362b2deaaca2862a1d12af38fbf63))
+
 ## [0.2.1](https://github.com/st0o0/forseti/compare/v0.2.0...v0.2.1) (2026-12-04)
 
 
