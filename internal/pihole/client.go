@@ -475,10 +475,10 @@ func (c *Client) CreateDomain(domType, kind, domain, comment string, enabled boo
 	return &resp.Domain, nil
 }
 
-func (c *Client) DeleteDomains(domains []string) error {
+func (c *Client) DeleteDomains(domType, kind string, domains []string) error {
 	items := make([]map[string]string, len(domains))
 	for i, d := range domains {
-		items[i] = map[string]string{"item": d}
+		items[i] = map[string]string{"item": d, "type": domType, "kind": kind}
 	}
 	return c.doJSON(http.MethodPost, "/api/domains:batchDelete", items, nil)
 }

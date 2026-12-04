@@ -26,7 +26,7 @@ type PiholeAPI interface {
 	UpdateAllowlist(address string, comment string, groups []int) error
 	ListDomains(domType, kind string) ([]pihole.APIDomain, error)
 	CreateDomain(domType, kind, domain, comment string, enabled bool, groups []int) (*pihole.APIDomain, error)
-	DeleteDomains(domains []string) error
+	DeleteDomains(domType, kind string, domains []string) error
 	ListDNSRecords() ([]pihole.APIDNSRecord, error)
 	AddDNSRecord(ip, domain string) error
 	DeleteDNSRecord(ip, domain string) error
@@ -313,7 +313,7 @@ func Apply(rt *config.ResolvedTarget, api PiholeAPI, opts ReconcileOptions) (*Ap
 			}
 		}
 		if keys := collectKeys(kindDiff.Deletes); len(keys) > 0 {
-			if err := api.DeleteDomains(keys); err != nil && !pihole.IsNotFound(err) {
+			if err := api.DeleteDomains("deny", kind, keys); err != nil && !pihole.IsNotFound(err) {
 				report.Errors = append(report.Errors, batchErr("deny", len(keys), err))
 			}
 		}
@@ -346,7 +346,7 @@ func Apply(rt *config.ResolvedTarget, api PiholeAPI, opts ReconcileOptions) (*Ap
 			}
 		}
 		if keys := collectKeys(kindDiff.Deletes); len(keys) > 0 {
-			if err := api.DeleteDomains(keys); err != nil && !pihole.IsNotFound(err) {
+			if err := api.DeleteDomains("allow", kind, keys); err != nil && !pihole.IsNotFound(err) {
 				report.Errors = append(report.Errors, batchErr("allow", len(keys), err))
 			}
 		}

@@ -174,7 +174,7 @@ func (m *mockAPI) CreateDomain(domType, kind, domain, comment string, enabled bo
 	}
 	return &pihole.APIDomain{ID: 99, Domain: domain}, nil
 }
-func (m *mockAPI) DeleteDomains(domains []string) error {
+func (m *mockAPI) DeleteDomains(domType, kind string, domains []string) error {
 	m.deletedDomains2 = append(m.deletedDomains2, domains...)
 	return m.deleteDomainsErr
 }

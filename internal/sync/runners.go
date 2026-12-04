@@ -174,7 +174,7 @@ func (r *ReplicaRunner) syncDomains(replica *pihole.Client, res *run.Result, dom
 
 	for domain, d := range replicaByDomain {
 		if _, exists := primaryByDomain[domain]; !exists && strings.Contains(d.Comment, r.marker) {
-			r.record(res, domType, "delete", kind+":"+domain, replica.DeleteDomains([]string{domain}))
+			r.record(res, domType, "delete", kind+":"+domain, replica.DeleteDomains(domType, kind, []string{domain}))
 		}
 	}
 }

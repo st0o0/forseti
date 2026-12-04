@@ -158,12 +158,16 @@ func TestDeleteDomains(t *testing.T) {
 		}
 	})
 
-	err := c.DeleteDomains([]string{"ads.example.com", "tracker.com"})
+	err := c.DeleteDomains("deny", "exact", []string{"ads.example.com", "tracker.com"})
 	if err != nil {
 		t.Fatalf("DeleteDomains() error: %v", err)
 	}
 	if len(gotBody) != 2 {
 		t.Errorf("batch items = %d, want 2", len(gotBody))
+	}
+	first, _ := gotBody[0].(map[string]any)
+	if first["type"] != "deny" || first["kind"] != "exact" {
+		t.Errorf("expected type=deny kind=exact, got %v", first)
 	}
 }
 
