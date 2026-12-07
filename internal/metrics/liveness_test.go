@@ -14,6 +14,7 @@ import (
 )
 
 func TestHealthzOKAndStalled(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	s.SetLivenessInterval(time.Minute)
 	s.Heartbeat()
@@ -36,6 +37,7 @@ func TestHealthzOKAndStalled(t *testing.T) {
 }
 
 func TestStallThreshold(t *testing.T) {
+	t.Parallel()
 	if got := stallThreshold(10 * time.Second); got != 2*time.Minute+10*time.Second {
 		t.Errorf("short interval threshold = %v", got)
 	}
@@ -45,6 +47,7 @@ func TestStallThreshold(t *testing.T) {
 }
 
 func TestRecordRunMapsStatusAndSkipsSkipped(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	ok := run.Result{Target: "pi", Status: run.OK}
@@ -82,6 +85,7 @@ func gaugeValue(t *testing.T, g interface {
 }
 
 func TestFreshnessAndFailureMetrics(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	start := time.Unix(1_700_000_000, 0)
 
@@ -120,6 +124,7 @@ func TestFreshnessAndFailureMetrics(t *testing.T) {
 }
 
 func TestHandleMountsRoute(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	s.Handle("/status", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusTeapot)

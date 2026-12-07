@@ -33,6 +33,7 @@ func authedServer(t *testing.T, handler http.HandlerFunc) *Client {
 // HasSession
 
 func TestHasSessionTrue(t *testing.T) {
+	t.Parallel()
 	c := &Client{sid: "abc"}
 	if !c.HasSession() {
 		t.Error("HasSession() = false, want true")
@@ -40,6 +41,7 @@ func TestHasSessionTrue(t *testing.T) {
 }
 
 func TestHasSessionFalse(t *testing.T) {
+	t.Parallel()
 	c := &Client{}
 	if c.HasSession() {
 		t.Error("HasSession() = true, want false")
@@ -49,6 +51,7 @@ func TestHasSessionFalse(t *testing.T) {
 // Close edge case: server returns error
 
 func TestCloseServerError(t *testing.T) {
+	t.Parallel()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPost && r.URL.Path == "/api/auth" {
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -73,6 +76,7 @@ func TestCloseServerError(t *testing.T) {
 // Domains
 
 func TestListDomains(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/domains/deny/exact" {
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -98,6 +102,7 @@ func TestListDomains(t *testing.T) {
 }
 
 func TestListDomainsError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		_, _ = w.Write([]byte("server error"))
@@ -110,6 +115,7 @@ func TestListDomainsError(t *testing.T) {
 }
 
 func TestCreateDomain(t *testing.T) {
+	t.Parallel()
 	var gotBody map[string]any
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -136,6 +142,7 @@ func TestCreateDomain(t *testing.T) {
 }
 
 func TestCreateDomainError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusBadRequest)
 		_, _ = w.Write([]byte("bad request"))
@@ -148,6 +155,7 @@ func TestCreateDomainError(t *testing.T) {
 }
 
 func TestDeleteDomains(t *testing.T) {
+	t.Parallel()
 	var gotBody []any
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -174,6 +182,7 @@ func TestDeleteDomains(t *testing.T) {
 // Groups
 
 func TestListGroupsEmpty(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(map[string]any{"groups": []any{}})
 	})
@@ -188,6 +197,7 @@ func TestListGroupsEmpty(t *testing.T) {
 }
 
 func TestListGroupsError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		_, _ = w.Write([]byte("error"))
@@ -200,6 +210,7 @@ func TestListGroupsError(t *testing.T) {
 }
 
 func TestCreateGroup(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPost && r.URL.Path == "/api/groups" {
 			var body map[string]any
@@ -229,6 +240,7 @@ func TestCreateGroup(t *testing.T) {
 }
 
 func TestCreateGroupError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusConflict)
 		_, _ = w.Write([]byte("duplicate"))
@@ -241,6 +253,7 @@ func TestCreateGroupError(t *testing.T) {
 }
 
 func TestDeleteGroups(t *testing.T) {
+	t.Parallel()
 	var gotBody []any
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -263,6 +276,7 @@ func TestDeleteGroups(t *testing.T) {
 // Clients
 
 func TestListClients(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/clients" {
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -287,6 +301,7 @@ func TestListClients(t *testing.T) {
 }
 
 func TestListClientsError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		_, _ = w.Write([]byte("error"))
@@ -299,6 +314,7 @@ func TestListClientsError(t *testing.T) {
 }
 
 func TestCreateClient(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPost && r.URL.Path == "/api/clients" {
 			var body map[string]any
@@ -324,6 +340,7 @@ func TestCreateClient(t *testing.T) {
 }
 
 func TestCreateClientError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusBadRequest)
 		_, _ = w.Write([]byte("bad"))
@@ -336,6 +353,7 @@ func TestCreateClientError(t *testing.T) {
 }
 
 func TestDeleteClients(t *testing.T) {
+	t.Parallel()
 	var gotBody []any
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -358,6 +376,7 @@ func TestDeleteClients(t *testing.T) {
 // DNS Records
 
 func TestListDNSRecords(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/config/dns/hosts" {
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -387,6 +406,7 @@ func TestListDNSRecords(t *testing.T) {
 }
 
 func TestListDNSRecordsMalformed(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/config/dns/hosts" {
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -413,6 +433,7 @@ func TestListDNSRecordsMalformed(t *testing.T) {
 }
 
 func TestListDNSRecordsError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		_, _ = w.Write([]byte("error"))
@@ -425,6 +446,7 @@ func TestListDNSRecordsError(t *testing.T) {
 }
 
 func TestAddDNSRecord(t *testing.T) {
+	t.Parallel()
 	var gotPath string
 	var gotMethod string
 
@@ -447,6 +469,7 @@ func TestAddDNSRecord(t *testing.T) {
 }
 
 func TestDeleteDNSRecord(t *testing.T) {
+	t.Parallel()
 	var gotMethod string
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -466,6 +489,7 @@ func TestDeleteDNSRecord(t *testing.T) {
 // CNAME Records
 
 func TestListCNAMERecords(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/config/dns/cnameRecords" {
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -495,6 +519,7 @@ func TestListCNAMERecords(t *testing.T) {
 }
 
 func TestListCNAMERecordsMalformed(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/config/dns/cnameRecords" {
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -521,6 +546,7 @@ func TestListCNAMERecordsMalformed(t *testing.T) {
 }
 
 func TestListCNAMERecordsError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		_, _ = w.Write([]byte("error"))
@@ -533,6 +559,7 @@ func TestListCNAMERecordsError(t *testing.T) {
 }
 
 func TestAddCNAMERecord(t *testing.T) {
+	t.Parallel()
 	var gotMethod string
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -550,6 +577,7 @@ func TestAddCNAMERecord(t *testing.T) {
 }
 
 func TestDeleteCNAMERecord(t *testing.T) {
+	t.Parallel()
 	var gotMethod string
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -569,6 +597,7 @@ func TestDeleteCNAMERecord(t *testing.T) {
 // CreateAdlist edge case: empty response list
 
 func TestCreateAdlistEmptyResponse(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPost && strings.HasPrefix(r.URL.Path, "/api/lists") {
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -590,6 +619,7 @@ func TestCreateAdlistEmptyResponse(t *testing.T) {
 // Error response tests for Adlists
 
 func TestListAdlistsError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		_, _ = w.Write([]byte("error"))
@@ -602,6 +632,7 @@ func TestListAdlistsError(t *testing.T) {
 }
 
 func TestCreateAdlistError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusBadRequest)
 		_, _ = w.Write([]byte("bad"))
@@ -614,6 +645,7 @@ func TestCreateAdlistError(t *testing.T) {
 }
 
 func TestDeleteAdlistsError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		_, _ = w.Write([]byte("error"))
@@ -628,6 +660,7 @@ func TestDeleteAdlistsError(t *testing.T) {
 // GetStats error
 
 func TestGetStatsError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		_, _ = w.Write([]byte("error"))
@@ -642,6 +675,7 @@ func TestGetStatsError(t *testing.T) {
 // GetUpstreams error
 
 func TestGetUpstreamsError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		_, _ = w.Write([]byte("error"))
@@ -656,6 +690,7 @@ func TestGetUpstreamsError(t *testing.T) {
 // GetBlockingStatus error
 
 func TestGetBlockingStatusError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		_, _ = w.Write([]byte("error"))
@@ -668,6 +703,7 @@ func TestGetBlockingStatusError(t *testing.T) {
 }
 
 func TestWithoutDefault(t *testing.T) {
+	t.Parallel()
 	result := withoutDefault([]int{0, 1, 2, 0, 3})
 	if len(result) != 3 {
 		t.Fatalf("len = %d, want 3", len(result))
@@ -680,6 +716,7 @@ func TestWithoutDefault(t *testing.T) {
 }
 
 func TestWithoutDefaultAllZeros(t *testing.T) {
+	t.Parallel()
 	result := withoutDefault([]int{0, 0})
 	if len(result) != 0 {
 		t.Errorf("len = %d, want 0", len(result))
@@ -687,6 +724,7 @@ func TestWithoutDefaultAllZeros(t *testing.T) {
 }
 
 func TestWithoutDefaultEmpty(t *testing.T) {
+	t.Parallel()
 	result := withoutDefault(nil)
 	if len(result) != 0 {
 		t.Errorf("len = %d, want 0", len(result))
@@ -696,6 +734,7 @@ func TestWithoutDefaultEmpty(t *testing.T) {
 // doJSONOnce edge cases
 
 func TestDoJSONOnceInvalidJSON(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write([]byte("not json"))
@@ -712,6 +751,7 @@ func TestDoJSONOnceInvalidJSON(t *testing.T) {
 }
 
 func TestDoJSONOnceNon2xxNon401(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusForbidden)
 		_, _ = w.Write([]byte("forbidden"))
@@ -734,6 +774,7 @@ func TestDoJSONOnceNon2xxNon401(t *testing.T) {
 }
 
 func TestDoJSONNilResponseTarget(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write([]byte(`{"key":"value"}`))
@@ -746,6 +787,7 @@ func TestDoJSONNilResponseTarget(t *testing.T) {
 }
 
 func TestDoJSONEmptyResponseBody(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
 	})
@@ -760,6 +802,7 @@ func TestDoJSONEmptyResponseBody(t *testing.T) {
 // doRequest: request with body sets Content-Type
 
 func TestDoRequestContentType(t *testing.T) {
+	t.Parallel()
 	var gotContentType string
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -774,6 +817,7 @@ func TestDoRequestContentType(t *testing.T) {
 }
 
 func TestDoRequestNoContentTypeWithoutBody(t *testing.T) {
+	t.Parallel()
 	var gotContentType string
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -788,6 +832,7 @@ func TestDoRequestNoContentTypeWithoutBody(t *testing.T) {
 }
 
 func TestDoRequestNoSIDWithoutSession(t *testing.T) {
+	t.Parallel()
 	var gotSID string
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -806,6 +851,7 @@ func TestDoRequestNoSIDWithoutSession(t *testing.T) {
 // doRequest: network error
 
 func TestDoRequestNetworkError(t *testing.T) {
+	t.Parallel()
 	c := NewClient("http://127.0.0.1:1", "pw", 0)
 	_, err := c.doRequest(http.MethodGet, "/api/test", nil)
 	if err == nil {
@@ -816,6 +862,7 @@ func TestDoRequestNetworkError(t *testing.T) {
 // doJSON: network error propagation
 
 func TestDoJSONNetworkError(t *testing.T) {
+	t.Parallel()
 	c := NewClient("http://127.0.0.1:1", "pw", 0)
 	err := c.doJSON(http.MethodGet, "/api/test", nil, nil)
 	if err == nil {
@@ -824,6 +871,7 @@ func TestDoJSONNetworkError(t *testing.T) {
 }
 
 func TestDeleteAdlistsFallbackToIndividual(t *testing.T) {
+	t.Parallel()
 	individualDeletes := 0
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/lists:batchDelete" {
@@ -851,6 +899,7 @@ func TestDeleteAdlistsFallbackToIndividual(t *testing.T) {
 // TriggerGravity error
 
 func TestTriggerGravityError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		_, _ = w.Write([]byte("error"))
@@ -865,6 +914,7 @@ func TestTriggerGravityError(t *testing.T) {
 // Stats unmarshal error
 
 func TestStatsUnmarshalInvalidJSON(t *testing.T) {
+	t.Parallel()
 	var s Stats
 	err := json.Unmarshal([]byte(`{invalid`), &s)
 	if err == nil {
@@ -882,6 +932,7 @@ func (u unmarshallable) MarshalJSON() ([]byte, error) {
 }
 
 func TestDoJSONMarshalError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	})
@@ -898,6 +949,7 @@ func TestDoJSONMarshalError(t *testing.T) {
 // APIError.Error()
 
 func TestAPIErrorString(t *testing.T) {
+	t.Parallel()
 	e := &APIError{StatusCode: 404, Message: "not found"}
 	got := e.Error()
 	if got != "pihole api: 404 not found" {
@@ -908,6 +960,7 @@ func TestAPIErrorString(t *testing.T) {
 // GetStats with malformed JSON response (covers UnmarshalJSON error path)
 
 func TestGetStatsMalformedJSON(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write([]byte(`{invalid json`))
@@ -920,6 +973,7 @@ func TestGetStatsMalformedJSON(t *testing.T) {
 }
 
 func TestStatsUnmarshalJSONError(t *testing.T) {
+	t.Parallel()
 	var s Stats
 	err := s.UnmarshalJSON([]byte(`{invalid json`))
 	if err == nil {
@@ -930,6 +984,7 @@ func TestStatsUnmarshalJSONError(t *testing.T) {
 // doJSONOnce: ReadAll error via a response body that errors on read
 
 func TestDoJSONOnceReadBodyError(t *testing.T) {
+	t.Parallel()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPost && r.URL.Path == "/api/auth" {
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -962,6 +1017,7 @@ func TestDoJSONOnceReadBodyError(t *testing.T) {
 // doJSON: error from doJSONOnce after successful reauth
 
 func TestDoJSONErrorAfterReauth(t *testing.T) {
+	t.Parallel()
 	callCount := 0
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -1003,6 +1059,7 @@ func TestDoJSONErrorAfterReauth(t *testing.T) {
 // doJSON: 401 after successful reauth
 
 func TestDoJSON401AfterReauth(t *testing.T) {
+	t.Parallel()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPost && r.URL.Path == "/api/auth" {
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -1040,6 +1097,7 @@ func TestDoJSON401AfterReauth(t *testing.T) {
 // doRequest with invalid URL (triggers NewRequest error)
 
 func TestDoRequestInvalidURL(t *testing.T) {
+	t.Parallel()
 	c := &Client{baseURL: "://invalid"}
 	_, err := c.doRequest(http.MethodGet, "/api/test", nil)
 	if err == nil {
@@ -1050,6 +1108,7 @@ func TestDoRequestInvalidURL(t *testing.T) {
 // Close with invalid URL (triggers NewRequest error)
 
 func TestCloseInvalidURL(t *testing.T) {
+	t.Parallel()
 	c := &Client{baseURL: "://invalid", sid: "s", httpClient: http.DefaultClient}
 	err := c.Close()
 	if err == nil {
@@ -1060,6 +1119,7 @@ func TestCloseInvalidURL(t *testing.T) {
 // DHCP Leases
 
 func TestGetDHCPLeases(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/dhcp/leases" {
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -1088,6 +1148,7 @@ func TestGetDHCPLeases(t *testing.T) {
 }
 
 func TestGetDHCPLeasesError(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		_, _ = w.Write([]byte("error"))

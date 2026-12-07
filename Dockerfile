@@ -9,10 +9,16 @@ COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH} go build \
+    -trimpath \
     -ldflags="-s -w -X main.version=${VERSION}" \
     -o /forseti ./cmd/forseti
 
 FROM scratch
+LABEL org.opencontainers.image.title="forseti" \
+      org.opencontainers.image.description="Declarative GitOps controller and sync tool for Pi-hole v6" \
+      org.opencontainers.image.source="https://github.com/st0o0/forseti" \
+      org.opencontainers.image.documentation="https://github.com/st0o0/forseti#readme" \
+      org.opencontainers.image.licenses="MIT"
 COPY --from=build /forseti /forseti
 COPY LICENSE /
 

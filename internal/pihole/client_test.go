@@ -20,6 +20,7 @@ func newTestServer(t *testing.T, handler http.HandlerFunc) (*httptest.Server, *C
 }
 
 func TestLoginAndClose(t *testing.T) {
+	t.Parallel()
 	var gotSID string
 	var deleteCalled bool
 
@@ -60,6 +61,7 @@ func TestLoginAndClose(t *testing.T) {
 }
 
 func TestCloseIdempotent(t *testing.T) {
+	t.Parallel()
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
 	})
@@ -70,6 +72,7 @@ func TestCloseIdempotent(t *testing.T) {
 }
 
 func TestSessionHeaderSent(t *testing.T) {
+	t.Parallel()
 	var receivedSID string
 
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -95,6 +98,7 @@ func TestSessionHeaderSent(t *testing.T) {
 }
 
 func TestListAdlists(t *testing.T) {
+	t.Parallel()
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		switch {
 		case r.Method == http.MethodPost && r.URL.Path == "/api/auth":
@@ -124,6 +128,7 @@ func TestListAdlists(t *testing.T) {
 }
 
 func TestCreateAdlist(t *testing.T) {
+	t.Parallel()
 	var gotBody map[string]any
 
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -151,6 +156,7 @@ func TestCreateAdlist(t *testing.T) {
 }
 
 func TestDeleteAdlists(t *testing.T) {
+	t.Parallel()
 	var gotBody map[string]any
 
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -173,6 +179,7 @@ func TestDeleteAdlists(t *testing.T) {
 }
 
 func TestGetStats(t *testing.T) {
+	t.Parallel()
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		switch {
 		case r.Method == http.MethodPost && r.URL.Path == "/api/auth":
@@ -258,6 +265,7 @@ func TestGetStats(t *testing.T) {
 }
 
 func TestGetStatsMissingOptionalFields(t *testing.T) {
+	t.Parallel()
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		switch {
 		case r.Method == http.MethodPost && r.URL.Path == "/api/auth":
@@ -293,6 +301,7 @@ func TestGetStatsMissingOptionalFields(t *testing.T) {
 }
 
 func TestGetUpstreams(t *testing.T) {
+	t.Parallel()
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		switch {
 		case r.Method == http.MethodPost && r.URL.Path == "/api/auth":
@@ -344,6 +353,7 @@ func TestGetUpstreams(t *testing.T) {
 }
 
 func TestGetQueries(t *testing.T) {
+	t.Parallel()
 	var gotQuery string
 	from := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 	until := time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC)
@@ -406,6 +416,7 @@ func TestGetQueries(t *testing.T) {
 }
 
 func TestGetQueriesNoOptions(t *testing.T) {
+	t.Parallel()
 	var gotQuery string
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		switch {
@@ -433,6 +444,7 @@ func TestGetQueriesNoOptions(t *testing.T) {
 }
 
 func TestGetQueriesDomainAndLength(t *testing.T) {
+	t.Parallel()
 	var gotQuery string
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		switch {
@@ -468,6 +480,7 @@ func TestGetQueriesDomainAndLength(t *testing.T) {
 }
 
 func TestGetBlockingStatus(t *testing.T) {
+	t.Parallel()
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		switch {
 		case r.Method == http.MethodPost && r.URL.Path == "/api/auth":
@@ -490,6 +503,7 @@ func TestGetBlockingStatus(t *testing.T) {
 }
 
 func TestGetBlockingStatusDisabled(t *testing.T) {
+	t.Parallel()
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		switch {
 		case r.Method == http.MethodPost && r.URL.Path == "/api/auth":
@@ -512,6 +526,7 @@ func TestGetBlockingStatusDisabled(t *testing.T) {
 }
 
 func TestAPIError(t *testing.T) {
+	t.Parallel()
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusUnauthorized)
 		_, _ = w.Write([]byte(`{"error":"invalid password"}`))
@@ -533,6 +548,7 @@ func TestAPIError(t *testing.T) {
 }
 
 func TestWaitForReadyImmediate(t *testing.T) {
+	t.Parallel()
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/info/login" {
 			w.WriteHeader(http.StatusOK)
@@ -547,6 +563,7 @@ func TestWaitForReadyImmediate(t *testing.T) {
 }
 
 func TestWaitForReadyAfterRetries(t *testing.T) {
+	t.Parallel()
 	var calls atomic.Int32
 
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -571,6 +588,7 @@ func TestWaitForReadyAfterRetries(t *testing.T) {
 }
 
 func TestWaitForReadyTimeout(t *testing.T) {
+	t.Parallel()
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/info/login" {
 			w.WriteHeader(http.StatusServiceUnavailable)
@@ -585,6 +603,7 @@ func TestWaitForReadyTimeout(t *testing.T) {
 }
 
 func TestTriggerGravity(t *testing.T) {
+	t.Parallel()
 	gravityCalled := false
 
 	_, client := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {

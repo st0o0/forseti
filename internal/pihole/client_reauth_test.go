@@ -9,6 +9,7 @@ import (
 )
 
 func TestAutoReauthOn401(t *testing.T) {
+	t.Parallel()
 	var loginCount atomic.Int32
 	var callCount atomic.Int32
 
@@ -61,6 +62,7 @@ func TestAutoReauthOn401(t *testing.T) {
 }
 
 func TestAutoReauthOn401ForGetQueries(t *testing.T) {
+	t.Parallel()
 	var loginCount atomic.Int32
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -105,6 +107,7 @@ func TestAutoReauthOn401ForGetQueries(t *testing.T) {
 }
 
 func TestOnReauthCallbackCalled(t *testing.T) {
+	t.Parallel()
 	var reauthCount atomic.Int32
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -148,6 +151,7 @@ func TestOnReauthCallbackCalled(t *testing.T) {
 }
 
 func TestOnReauthNotCalledOnFailure(t *testing.T) {
+	t.Parallel()
 	var reauthCount atomic.Int32
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -167,6 +171,7 @@ func TestOnReauthNotCalledOnFailure(t *testing.T) {
 }
 
 func TestNoReauthOnLoginPath(t *testing.T) {
+	t.Parallel()
 	var callCount atomic.Int32
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -186,6 +191,7 @@ func TestNoReauthOnLoginPath(t *testing.T) {
 }
 
 func TestNoReauthWithoutPassword(t *testing.T) {
+	t.Parallel()
 	var callCount atomic.Int32
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

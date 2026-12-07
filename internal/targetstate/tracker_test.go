@@ -13,6 +13,7 @@ func (f *fakeGauge) MarkTargetReachable(string)   { f.up++ }
 func (f *fakeGauge) MarkTargetUnreachable(string) { f.down++ }
 
 func TestObserveLogsTransitionsOnly(t *testing.T) {
+	t.Parallel()
 	rec := logtest.New(t)
 	g := &fakeGauge{}
 	tr := New(g)
@@ -39,12 +40,14 @@ func TestObserveLogsTransitionsOnly(t *testing.T) {
 }
 
 func TestNilTrackerIsNoop(t *testing.T) {
+	t.Parallel()
 	var tr *Tracker
 	tr.Observe("pi", "worker", errors.New("x"))
 	tr.Forget(nil)
 }
 
 func TestForget(t *testing.T) {
+	t.Parallel()
 	logtest.New(t)
 	tr := New(nil)
 	tr.Observe("a", "worker", nil)

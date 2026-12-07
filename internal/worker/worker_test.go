@@ -196,6 +196,7 @@ func newTestWorker() (*TargetWorker, *mockSessions, *mockSettings, *mockContent,
 // --- Health + Backoff tests ---
 
 func TestHealthyToDegradedOnFailure(t *testing.T) {
+	t.Parallel()
 	w, sess, _, _, _, _ := newTestWorker()
 	sess.err = errors.New("connection refused")
 
@@ -211,6 +212,7 @@ func TestHealthyToDegradedOnFailure(t *testing.T) {
 }
 
 func TestDegradedToHealthyOnSuccess(t *testing.T) {
+	t.Parallel()
 	w, sess, _, _, _, _ := newTestWorker()
 
 	sess.err = errors.New("fail")
@@ -232,6 +234,7 @@ func TestDegradedToHealthyOnSuccess(t *testing.T) {
 }
 
 func TestBackoffIncreasesWithFailures(t *testing.T) {
+	t.Parallel()
 	w, sess, _, _, _, _ := newTestWorker()
 	sess.err = errors.New("fail")
 
@@ -247,6 +250,7 @@ func TestBackoffIncreasesWithFailures(t *testing.T) {
 }
 
 func TestBackoffCappedAt30Min(t *testing.T) {
+	t.Parallel()
 	w, sess, _, _, _, _ := newTestWorker()
 	sess.err = errors.New("fail")
 
@@ -262,6 +266,7 @@ func TestBackoffCappedAt30Min(t *testing.T) {
 }
 
 func TestShouldSkipDuringBackoff(t *testing.T) {
+	t.Parallel()
 	w, sess, _, _, _, _ := newTestWorker()
 	sess.err = errors.New("fail")
 
@@ -280,6 +285,7 @@ func TestShouldSkipDuringBackoff(t *testing.T) {
 // --- Orchestration tests ---
 
 func TestNormalReconcileCycle(t *testing.T) {
+	t.Parallel()
 	w, sess, sett, cont, grav, rec := newTestWorker()
 	cont.report = &reconcile.ApplyReport{
 		Diff: reconcile.DiffReport{
@@ -317,6 +323,7 @@ func TestNormalReconcileCycle(t *testing.T) {
 }
 
 func TestSettingsChangeFTLRestart(t *testing.T) {
+	t.Parallel()
 	srv := newReadyServer(t)
 	w, _, sett, cont, _, _ := newTestWorker()
 	w.rt.Settings = config.Settings{DNS: config.DNSSettings{ListeningMode: "all"}}
@@ -376,6 +383,7 @@ func (c *countingSessions) TryAcquire(name string) bool { return true }
 func (c *countingSessions) Release(name string)         {}
 
 func TestSessionFailureSkipsEverything(t *testing.T) {
+	t.Parallel()
 	w, sess, sett, cont, grav, rec := newTestWorker()
 	sess.err = errors.New("connection refused")
 
@@ -402,6 +410,7 @@ func TestSessionFailureSkipsEverything(t *testing.T) {
 }
 
 func TestSettingsFailureContinuesToContent(t *testing.T) {
+	t.Parallel()
 	w, _, sett, cont, _, _ := newTestWorker()
 	w.rt.Settings = config.Settings{DNS: config.DNSSettings{ListeningMode: "all"}}
 	sett.applyErr = errors.New("settings apply failed")
@@ -422,6 +431,7 @@ func TestSettingsFailureContinuesToContent(t *testing.T) {
 }
 
 func TestContentNeedsGravityTriggered(t *testing.T) {
+	t.Parallel()
 	w, _, _, cont, grav, _ := newTestWorker()
 	w.deps.GravityOnChange = true
 	cont.report = &reconcile.ApplyReport{
@@ -436,6 +446,7 @@ func TestContentNeedsGravityTriggered(t *testing.T) {
 }
 
 func TestContentNoGravityNotTriggered(t *testing.T) {
+	t.Parallel()
 	w, _, _, cont, grav, _ := newTestWorker()
 	w.deps.GravityOnChange = true
 	cont.report = &reconcile.ApplyReport{
@@ -450,6 +461,7 @@ func TestContentNoGravityNotTriggered(t *testing.T) {
 }
 
 func TestGravityCorruptionSetsDown(t *testing.T) {
+	t.Parallel()
 	w, _, _, cont, grav, _ := newTestWorker()
 	w.deps.GravityOnChange = true
 	cont.err = &pihole.APIError{StatusCode: 400, Message: `no such table: group`}
@@ -465,6 +477,7 @@ func TestGravityCorruptionSetsDown(t *testing.T) {
 }
 
 func TestUpdateConfigPreservesHealth(t *testing.T) {
+	t.Parallel()
 	w, sess, _, _, _, _ := newTestWorker()
 	sess.err = errors.New("fail")
 	_ = w.Reconcile()
@@ -488,6 +501,7 @@ func TestUpdateConfigPreservesHealth(t *testing.T) {
 }
 
 func TestReconcileAcquiresAndReleasesGate(t *testing.T) {
+	t.Parallel()
 	w, sess, _, _, _, _ := newTestWorker()
 
 	_ = w.Reconcile()
@@ -501,6 +515,7 @@ func TestReconcileAcquiresAndReleasesGate(t *testing.T) {
 }
 
 func TestReconcileReleasesGateOnSessionError(t *testing.T) {
+	t.Parallel()
 	w, sess, _, _, _, _ := newTestWorker()
 	sess.err = errors.New("connection refused")
 
@@ -515,6 +530,7 @@ func TestReconcileReleasesGateOnSessionError(t *testing.T) {
 }
 
 func TestReconcileReleasesGateOnContentError(t *testing.T) {
+	t.Parallel()
 	w, sess, _, cont, _, _ := newTestWorker()
 	cont.report = nil
 	cont.err = errors.New("list deny: connection reset")
@@ -530,6 +546,7 @@ func TestReconcileReleasesGateOnContentError(t *testing.T) {
 }
 
 func TestReconcileGateSequentialCycles(t *testing.T) {
+	t.Parallel()
 	w, sess, _, _, _, _ := newTestWorker()
 
 	_ = w.Reconcile()
@@ -545,6 +562,7 @@ func TestReconcileGateSequentialCycles(t *testing.T) {
 }
 
 func TestDriftGaugeResetsToZero(t *testing.T) {
+	t.Parallel()
 	w, _, _, cont, _, rec := newTestWorker()
 
 	cont.report = &reconcile.ApplyReport{
@@ -585,6 +603,7 @@ func notReadyServer(t *testing.T) *httptest.Server {
 }
 
 func TestReadinessFailureRecordsErrorAndDegradedHealth(t *testing.T) {
+	t.Parallel()
 	w, sess, _, cont, _, rec := newTestWorker()
 	sess.client = pihole.NewClient(notReadyServer(t).URL, "pw", 0)
 
@@ -607,6 +626,7 @@ func TestReadinessFailureRecordsErrorAndDegradedHealth(t *testing.T) {
 }
 
 func TestContentErrorRecordsErrorKeepsReachable(t *testing.T) {
+	t.Parallel()
 	w, _, _, cont, _, rec := newTestWorker()
 	cont.err = errors.New("boom")
 
@@ -624,6 +644,7 @@ func TestContentErrorRecordsErrorKeepsReachable(t *testing.T) {
 }
 
 func TestItemErrorsArePartial(t *testing.T) {
+	t.Parallel()
 	w, _, _, cont, _, rec := newTestWorker()
 	cont.report = &reconcile.ApplyReport{Errors: []error{errors.New("create adlist failed")}}
 
@@ -646,6 +667,7 @@ func TestItemErrorsArePartial(t *testing.T) {
 }
 
 func TestSuccessRecordsSuccessStatus(t *testing.T) {
+	t.Parallel()
 	w, _, _, _, _, rec := newTestWorker()
 
 	if err := w.Reconcile(); err != nil {

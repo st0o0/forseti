@@ -30,6 +30,7 @@ func newTestServer(loginCount *atomic.Int32) *httptest.Server {
 }
 
 func TestPoolGetCreatesSession(t *testing.T) {
+	t.Parallel()
 	var loginCount atomic.Int32
 	srv := newTestServer(&loginCount)
 	defer srv.Close()
@@ -52,6 +53,7 @@ func TestPoolGetCreatesSession(t *testing.T) {
 }
 
 func TestPoolGetReusesSession(t *testing.T) {
+	t.Parallel()
 	var loginCount atomic.Int32
 	srv := newTestServer(&loginCount)
 	defer srv.Close()
@@ -73,6 +75,7 @@ func TestPoolGetReusesSession(t *testing.T) {
 }
 
 func TestPoolConcurrentAccess(t *testing.T) {
+	t.Parallel()
 	var loginCount atomic.Int32
 	srv := newTestServer(&loginCount)
 	defer srv.Close()
@@ -105,6 +108,7 @@ func TestPoolConcurrentAccess(t *testing.T) {
 }
 
 func TestPoolSetCallbacks(t *testing.T) {
+	t.Parallel()
 	var loginCount atomic.Int32
 	srv := newTestServer(&loginCount)
 	defer srv.Close()
@@ -147,6 +151,7 @@ func TestPoolSetCallbacks(t *testing.T) {
 }
 
 func TestPoolSetCallbacksOnReauth(t *testing.T) {
+	t.Parallel()
 	var loginCount atomic.Int32
 	var reauthCalls atomic.Int32
 
@@ -204,6 +209,7 @@ func TestPoolSetCallbacksOnReauth(t *testing.T) {
 }
 
 func TestPoolGetLoginError(t *testing.T) {
+	t.Parallel()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusUnauthorized)
 	}))
@@ -220,6 +226,7 @@ func TestPoolGetLoginError(t *testing.T) {
 }
 
 func TestPoolInvalidateForcesRelogin(t *testing.T) {
+	t.Parallel()
 	var loginCount atomic.Int32
 	srv := newTestServer(&loginCount)
 	defer srv.Close()
@@ -250,11 +257,13 @@ func TestPoolInvalidateForcesRelogin(t *testing.T) {
 }
 
 func TestPoolInvalidateUnknownTarget(t *testing.T) {
+	t.Parallel()
 	pool := NewPool()
 	pool.Invalidate("nonexistent")
 }
 
 func TestPoolCloseWithError(t *testing.T) {
+	t.Parallel()
 	var loginCount atomic.Int32
 	srv := newTestServer(&loginCount)
 
@@ -274,6 +283,7 @@ func TestPoolCloseWithError(t *testing.T) {
 }
 
 func TestPoolCloseAllSessions(t *testing.T) {
+	t.Parallel()
 	var loginCount atomic.Int32
 	srv := newTestServer(&loginCount)
 	defer srv.Close()
@@ -312,6 +322,7 @@ func TestPoolCloseAllSessions(t *testing.T) {
 }
 
 func TestPoolAcquireRelease(t *testing.T) {
+	t.Parallel()
 	pool := NewPool()
 	pool.SetAPIConfig(map[string]config.APIConfig{
 		"test": {MaxConcurrent: 2},
@@ -335,6 +346,7 @@ func TestPoolAcquireRelease(t *testing.T) {
 }
 
 func TestPoolTryAcquireAvailable(t *testing.T) {
+	t.Parallel()
 	pool := NewPool()
 	pool.SetAPIConfig(map[string]config.APIConfig{
 		"test": {MaxConcurrent: 1},
@@ -347,11 +359,13 @@ func TestPoolTryAcquireAvailable(t *testing.T) {
 }
 
 func TestPoolReleaseUnknownTarget(t *testing.T) {
+	t.Parallel()
 	pool := NewPool()
 	pool.Release("nonexistent")
 }
 
 func TestPoolGateLazyCreation(t *testing.T) {
+	t.Parallel()
 	pool := NewPool()
 
 	if !pool.TryAcquire("lazy") {
@@ -373,6 +387,7 @@ func TestPoolGateLazyCreation(t *testing.T) {
 }
 
 func TestPoolConcurrentAcquire(t *testing.T) {
+	t.Parallel()
 	pool := NewPool()
 	pool.SetAPIConfig(map[string]config.APIConfig{
 		"test": {MaxConcurrent: 1},
@@ -404,6 +419,7 @@ func TestPoolConcurrentAcquire(t *testing.T) {
 }
 
 func TestPoolSetAPIConfigUpdatesGate(t *testing.T) {
+	t.Parallel()
 	pool := NewPool()
 	pool.SetAPIConfig(map[string]config.APIConfig{
 		"target": {MaxConcurrent: 2},
@@ -439,6 +455,7 @@ func TestPoolSetAPIConfigUpdatesGate(t *testing.T) {
 }
 
 func TestPoolGateIndependentTargets(t *testing.T) {
+	t.Parallel()
 	pool := NewPool()
 	pool.SetAPIConfig(map[string]config.APIConfig{
 		"alpha": {MaxConcurrent: 1},
@@ -460,6 +477,7 @@ func TestPoolGateIndependentTargets(t *testing.T) {
 }
 
 func TestPoolMultipleReleaseSafe(t *testing.T) {
+	t.Parallel()
 	pool := NewPool()
 	pool.SetAPIConfig(map[string]config.APIConfig{
 		"test": {MaxConcurrent: 1},
@@ -477,6 +495,7 @@ func TestPoolMultipleReleaseSafe(t *testing.T) {
 }
 
 func TestInvalidateCallsOnInvalidate(t *testing.T) {
+	t.Parallel()
 	var loginCount atomic.Int32
 	srv := newTestServer(&loginCount)
 	defer srv.Close()

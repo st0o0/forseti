@@ -9,6 +9,7 @@ import (
 )
 
 func TestItemErrorRedactsAdlistKey(t *testing.T) {
+	t.Parallel()
 	err := itemErr("adlists", "add", "https://l.example/x.txt?token=abc", errors.New("boom"))
 	if strings.Contains(err.Error(), "abc") {
 		t.Errorf("token leaked: %q", err.Error())
@@ -22,6 +23,7 @@ func TestItemErrorRedactsAdlistKey(t *testing.T) {
 }
 
 func TestBatchErr(t *testing.T) {
+	t.Parallel()
 	err := batchErr("deny", 4, errors.New("boom"))
 	if err.Count != 4 || err.Action != "delete" {
 		t.Errorf("unexpected batch error %+v", err)
@@ -32,6 +34,7 @@ func TestBatchErr(t *testing.T) {
 }
 
 func TestApplyRecordsItemErrors(t *testing.T) {
+	t.Parallel()
 	// Every item-level error from Apply must be an *ItemError so callers can
 	// compute applied change counts.
 	m := newMockAPI()
@@ -58,6 +61,7 @@ func TestApplyRecordsItemErrors(t *testing.T) {
 }
 
 func TestSensitiveSettingDetection(t *testing.T) {
+	t.Parallel()
 	for _, m := range []SettingMapping{
 		{PiholePath: "webserver/api/password"},
 		{PiholePath: "webserver/api/pwhash"},

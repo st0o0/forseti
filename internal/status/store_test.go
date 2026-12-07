@@ -17,6 +17,7 @@ func result(target string, status run.Status, at time.Time) run.Result {
 }
 
 func TestRingBounds(t *testing.T) {
+	t.Parallel()
 	r := newRing[int](3)
 	for i := 1; i <= 5; i++ {
 		r.push(i)
@@ -30,6 +31,7 @@ func TestRingBounds(t *testing.T) {
 }
 
 func TestHistoryBoundedAndOrdered(t *testing.T) {
+	t.Parallel()
 	s := New("1.0.0", "sync", 10)
 	s.SetTargets([]Target{{Name: "pi", Role: "replica"}})
 	base := time.Now().Add(-time.Hour)
@@ -53,6 +55,7 @@ func TestHistoryBoundedAndOrdered(t *testing.T) {
 }
 
 func TestSetTargetsDropsRemoved(t *testing.T) {
+	t.Parallel()
 	s := New("1.0.0", "sync", 10)
 	s.SetTargets([]Target{{Name: "a"}, {Name: "b"}})
 	s.RunFinished(result("b", run.OK, time.Now()), run.TargetState{Health: "healthy"})
@@ -68,6 +71,7 @@ func TestSetTargetsDropsRemoved(t *testing.T) {
 }
 
 func TestSnapshotReportsStateAndRedactedError(t *testing.T) {
+	t.Parallel()
 	s := New("1.0.0", "sync", 10)
 	s.SetInterval(5 * time.Minute)
 	s.SetTargets([]Target{{Name: "pihole-2", Role: "replica"}, {Name: "pihole-1", Role: "primary"}})
@@ -111,6 +115,7 @@ func TestSnapshotReportsStateAndRedactedError(t *testing.T) {
 }
 
 func TestHistoryEndpoint(t *testing.T) {
+	t.Parallel()
 	s := New("1.0.0", "config", 10)
 	s.SetTargets([]Target{{Name: "pi"}})
 	ok := result("pi", run.OK, time.Now())
@@ -153,6 +158,7 @@ func TestHistoryEndpoint(t *testing.T) {
 }
 
 func TestConfigReloadRecorded(t *testing.T) {
+	t.Parallel()
 	s := New("1.0.0", "config", 10)
 	s.ConfigReloaded(false, errors.New("yaml: line 3: bad"))
 	doc := s.snapshot()

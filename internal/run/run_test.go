@@ -8,6 +8,7 @@ import (
 )
 
 func TestRecordAndClassify(t *testing.T) {
+	t.Parallel()
 	r := Result{Started: time.Now()}
 	r.Record("clients", "add", 2, nil)
 	r.Record("adlists", "add", 1, errors.New("create adlist https://a.example/x?token=s: 400"))
@@ -34,6 +35,7 @@ func TestRecordAndClassify(t *testing.T) {
 }
 
 func TestFinishOK(t *testing.T) {
+	t.Parallel()
 	r := Result{Started: time.Now()}
 	r.Finish()
 	if r.Status != OK {
@@ -42,6 +44,7 @@ func TestFinishOK(t *testing.T) {
 }
 
 func TestFailKeepsStatus(t *testing.T) {
+	t.Parallel()
 	r := Result{Started: time.Now()}
 	r.Fail(StageSession, errors.New("refused"))
 	r.Finish()
@@ -51,6 +54,7 @@ func TestFailKeepsStatus(t *testing.T) {
 }
 
 func TestErrorsBounded(t *testing.T) {
+	t.Parallel()
 	var r Result
 	for i := 0; i < 25; i++ {
 		r.AddError(errors.New("x"))
@@ -61,12 +65,14 @@ func TestErrorsBounded(t *testing.T) {
 }
 
 func TestMetricStatus(t *testing.T) {
+	t.Parallel()
 	if OK.MetricStatus() != "success" || Partial.MetricStatus() != "partial" || Failed.MetricStatus() != "error" || Skipped.MetricStatus() != "" {
 		t.Error("unexpected metric status mapping")
 	}
 }
 
 func TestCycleAdd(t *testing.T) {
+	t.Parallel()
 	var c Cycle
 	ok := Result{Status: OK}
 	ok.Record("clients", "add", 3, nil)

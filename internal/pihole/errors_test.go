@@ -12,6 +12,7 @@ import (
 )
 
 func TestIsNotFound(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		name string
 		err  error
@@ -34,6 +35,7 @@ func TestIsNotFound(t *testing.T) {
 }
 
 func TestIsTransient(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		name string
 		err  error
@@ -62,6 +64,7 @@ func TestIsTransient(t *testing.T) {
 }
 
 func TestParseAPIError(t *testing.T) {
+	t.Parallel()
 	t.Run("structured error", func(t *testing.T) {
 		body := []byte(`{"error":{"key":"database_error","message":"Could not read","hint":"no such table: group"},"took":0.001}`)
 		ae := parseAPIError(400, body)
@@ -105,6 +108,7 @@ func TestParseAPIError(t *testing.T) {
 }
 
 func TestIsGravityCorrupted(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		name string
 		err  error
@@ -156,6 +160,7 @@ func gravityServer(t *testing.T, delay time.Duration) *Client {
 }
 
 func TestGravityExtendedTimeout(t *testing.T) {
+	t.Parallel()
 	c := gravityServer(t, 2*time.Second)
 	c.GravityTimeout = 10 * time.Second
 	c.httpClient.Timeout = 1 * time.Second
@@ -170,6 +175,7 @@ func TestGravityExtendedTimeout(t *testing.T) {
 }
 
 func TestGravityTimeoutExpired(t *testing.T) {
+	t.Parallel()
 	c := gravityServer(t, 3*time.Second)
 	c.GravityTimeout = 500 * time.Millisecond
 
@@ -180,6 +186,7 @@ func TestGravityTimeoutExpired(t *testing.T) {
 }
 
 func TestGravityConcurrentSafety(t *testing.T) {
+	t.Parallel()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPost && r.URL.Path == "/api/auth" {
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -257,6 +264,7 @@ func readinessServer(t *testing.T, ftlResponse string, ftlStatus int) *Client {
 }
 
 func TestCheckReadinessSuccess(t *testing.T) {
+	t.Parallel()
 	c := readinessServer(t, `{"ftl":{"database":{"gravity":100,"groups":2},"pid":42,"uptime":300}}`, 200)
 
 	if err := c.CheckReadiness(); err != nil {
@@ -265,6 +273,7 @@ func TestCheckReadinessSuccess(t *testing.T) {
 }
 
 func TestCheckReadinessPidZero(t *testing.T) {
+	t.Parallel()
 	c := readinessServer(t, `{"ftl":{"database":{"gravity":0,"groups":0},"pid":0,"uptime":0}}`, 200)
 
 	err := c.CheckReadiness()
@@ -274,6 +283,7 @@ func TestCheckReadinessPidZero(t *testing.T) {
 }
 
 func TestCheckReadinessConnectionRefused(t *testing.T) {
+	t.Parallel()
 	c := NewClient("http://127.0.0.1:1", "pw", 0)
 
 	err := c.CheckReadiness()
@@ -283,6 +293,7 @@ func TestCheckReadinessConnectionRefused(t *testing.T) {
 }
 
 func TestCheckAliveSuccess(t *testing.T) {
+	t.Parallel()
 	c := readinessServer(t, "", 200)
 
 	if err := c.CheckAlive(); err != nil {
@@ -291,6 +302,7 @@ func TestCheckAliveSuccess(t *testing.T) {
 }
 
 func TestCheckAliveUnreachable(t *testing.T) {
+	t.Parallel()
 	c := NewClient("http://127.0.0.1:1", "pw", 0)
 
 	err := c.CheckAlive()

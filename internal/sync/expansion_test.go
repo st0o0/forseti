@@ -63,6 +63,7 @@ func newExpansionTestServer(allowlists []pihole.APIList, cnames []string, counte
 // === containsInvalidChars tests ===
 
 func TestContainsInvalidChars(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		name string
 		in   string
@@ -91,6 +92,7 @@ func TestContainsInvalidChars(t *testing.T) {
 // === syncGroups group name validation tests ===
 
 func TestSyncGroupsSkipsInvalidNames(t *testing.T) {
+	t.Parallel()
 	counters := &testCounters{}
 	srv := newFullTestServer(testData{groups: []pihole.APIGroup{}}, counters)
 	defer srv.Close()
@@ -125,6 +127,7 @@ func TestSyncGroupsSkipsInvalidNames(t *testing.T) {
 // === syncAllowlists tests ===
 
 func TestSyncAllowlistsAddsFromPrimary(t *testing.T) {
+	t.Parallel()
 	counters := &expansionCounters{}
 	srv := newExpansionTestServer(nil, nil, counters)
 	defer srv.Close()
@@ -160,6 +163,7 @@ func TestSyncAllowlistsAddsFromPrimary(t *testing.T) {
 }
 
 func TestSyncAllowlistsDeletesMarked(t *testing.T) {
+	t.Parallel()
 	counters := &expansionCounters{}
 	srv := newExpansionTestServer(nil, nil, counters)
 	defer srv.Close()
@@ -189,6 +193,7 @@ func TestSyncAllowlistsDeletesMarked(t *testing.T) {
 }
 
 func TestSyncAllowlistsPreservesManual(t *testing.T) {
+	t.Parallel()
 	counters := &expansionCounters{}
 	srv := newExpansionTestServer(nil, nil, counters)
 	defer srv.Close()
@@ -223,6 +228,7 @@ func TestSyncAllowlistsPreservesManual(t *testing.T) {
 // === syncCNAMEs tests ===
 
 func TestSyncCNAMEsAddsFromPrimary(t *testing.T) {
+	t.Parallel()
 	counters := &expansionCounters{}
 	srv := newExpansionTestServer(nil, nil, counters)
 	defer srv.Close()
@@ -255,6 +261,7 @@ func TestSyncCNAMEsAddsFromPrimary(t *testing.T) {
 }
 
 func TestSyncCNAMEsDeletesWhenPurgeEnabled(t *testing.T) {
+	t.Parallel()
 	counters := &expansionCounters{}
 	srv := newExpansionTestServer(nil, nil, counters)
 	defer srv.Close()
@@ -284,6 +291,7 @@ func TestSyncCNAMEsDeletesWhenPurgeEnabled(t *testing.T) {
 }
 
 func TestSyncCNAMEsKeepsOrphansWhenPurgeDisabled(t *testing.T) {
+	t.Parallel()
 	counters := &expansionCounters{}
 	srv := newExpansionTestServer(nil, nil, counters)
 	defer srv.Close()
@@ -315,6 +323,7 @@ func TestSyncCNAMEsKeepsOrphansWhenPurgeDisabled(t *testing.T) {
 // === state.load tests for new resources ===
 
 func TestLoadAllowlistsError(t *testing.T) {
+	t.Parallel()
 	srv := newErrorServer("lists")
 	defer srv.Close()
 
@@ -335,6 +344,7 @@ func TestLoadAllowlistsError(t *testing.T) {
 }
 
 func TestLoadCNAMEsError(t *testing.T) {
+	t.Parallel()
 	srv := newErrorServer("config/dns/cnameRecords")
 	defer srv.Close()
 
@@ -355,6 +365,7 @@ func TestLoadCNAMEsError(t *testing.T) {
 }
 
 func TestLoadAllowlistsAndCNAMEs(t *testing.T) {
+	t.Parallel()
 	counters := &expansionCounters{}
 	srv := newExpansionTestServer(
 		[]pihole.APIList{{ID: 1, Address: "https://allow.com/list.txt"}},

@@ -10,6 +10,7 @@ import (
 // --- Allowlists (2.6) ---
 
 func TestListAllowlists(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/lists" && r.URL.Query().Get("type") == "allow" {
 			_ = json.NewEncoder(w).Encode(map[string]any{
@@ -35,6 +36,7 @@ func TestListAllowlists(t *testing.T) {
 }
 
 func TestCreateAllowlist(t *testing.T) {
+	t.Parallel()
 	var gotBody map[string]any
 	var gotPath, gotMethod string
 
@@ -69,6 +71,7 @@ func TestCreateAllowlist(t *testing.T) {
 }
 
 func TestUpdateAllowlist(t *testing.T) {
+	t.Parallel()
 	var gotPath, gotMethod string
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -90,6 +93,7 @@ func TestUpdateAllowlist(t *testing.T) {
 }
 
 func TestDeleteAllowlists(t *testing.T) {
+	t.Parallel()
 	var gotBody []any
 	var gotPath string
 
@@ -115,6 +119,7 @@ func TestDeleteAllowlists(t *testing.T) {
 }
 
 func TestDeleteAllowlistsBatchFallback(t *testing.T) {
+	t.Parallel()
 	var deleteCalls int
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -142,6 +147,7 @@ func TestDeleteAllowlistsBatchFallback(t *testing.T) {
 // --- Top Stats (3.6) ---
 
 func TestGetTopDomains(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/api/stats/top_domains" {
 			t.Errorf("unexpected path: %s", r.URL.Path)
@@ -180,6 +186,7 @@ func TestGetTopDomains(t *testing.T) {
 }
 
 func TestGetTopClients(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(map[string]any{
 			"top_clients": []map[string]any{
@@ -205,6 +212,7 @@ func TestGetTopClients(t *testing.T) {
 }
 
 func TestGetHistory(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/api/history" {
 			t.Errorf("unexpected path: %s", r.URL.Path)
@@ -230,6 +238,7 @@ func TestGetHistory(t *testing.T) {
 }
 
 func TestGetSystemInfoWithTemp(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/api/info/system" {
 			t.Errorf("unexpected path: %s", r.URL.Path)
@@ -272,6 +281,7 @@ func TestGetSystemInfoWithTemp(t *testing.T) {
 }
 
 func TestGetSystemInfoNoTemp(t *testing.T) {
+	t.Parallel()
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(map[string]any{
 			"system": map[string]any{
@@ -303,6 +313,7 @@ func TestGetSystemInfoNoTemp(t *testing.T) {
 // --- UpdateDomain parameterization (4.4) ---
 
 func TestUpdateDomainDenyExact(t *testing.T) {
+	t.Parallel()
 	var gotPath, gotMethod string
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -324,6 +335,7 @@ func TestUpdateDomainDenyExact(t *testing.T) {
 }
 
 func TestUpdateDomainAllowRegex(t *testing.T) {
+	t.Parallel()
 	var gotPath string
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -341,6 +353,7 @@ func TestUpdateDomainAllowRegex(t *testing.T) {
 }
 
 func TestUpdateDomainDenyRegex(t *testing.T) {
+	t.Parallel()
 	var gotPath string
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {
@@ -358,6 +371,7 @@ func TestUpdateDomainDenyRegex(t *testing.T) {
 }
 
 func TestUpdateDomainAllowExact(t *testing.T) {
+	t.Parallel()
 	var gotPath string
 
 	c := authedServer(t, func(w http.ResponseWriter, r *http.Request) {

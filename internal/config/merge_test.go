@@ -11,6 +11,7 @@ func intP(v int) *int    { return &v }
 func boolP(v bool) *bool { return &v }
 
 func TestMergeSettingsDeepMerge(t *testing.T) {
+	t.Parallel()
 	base := Settings{
 		DNS: DNSSettings{
 			Upstream: []string{"1.1.1.1"},
@@ -51,6 +52,7 @@ func TestMergeSettingsDeepMerge(t *testing.T) {
 }
 
 func TestMergeSettingsUpstreamOverride(t *testing.T) {
+	t.Parallel()
 	base := Settings{
 		DNS: DNSSettings{Upstream: []string{"1.1.1.1"}},
 	}
@@ -65,6 +67,7 @@ func TestMergeSettingsUpstreamOverride(t *testing.T) {
 }
 
 func TestLoadWithOverrideFile(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 
 	overrideContent := `
@@ -138,6 +141,7 @@ deny:
 }
 
 func TestLoadWithOverrideExclude(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 
 	overrideContent := `
@@ -183,6 +187,7 @@ allow:
 }
 
 func TestLoadOverrideMissingFile(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	mainConfig := `
 targets:
@@ -202,6 +207,7 @@ targets:
 }
 
 func TestLoadOverrideDisallowedFields(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 
 	overrideContent := `
@@ -235,6 +241,7 @@ targets:
 }
 
 func TestLoadOverrideDuplicateAfterMerge(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 
 	overrideContent := `
@@ -268,6 +275,7 @@ deny:
 }
 
 func TestLoadNoOverride(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 
 	mainConfig := `
@@ -295,6 +303,7 @@ deny:
 }
 
 func TestSettingsValidation(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		name    string
 		yaml    string

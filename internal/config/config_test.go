@@ -113,6 +113,7 @@ clients:
 }
 
 func TestLoadMinimalConfig(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: pihole
@@ -152,6 +153,7 @@ targets:
 }
 
 func TestEnvVarUndefined(t *testing.T) {
+	t.Parallel()
 	os.Unsetenv("DEFINITELY_NOT_SET_12345")
 
 	cfg := `
@@ -171,6 +173,7 @@ targets:
 }
 
 func TestDurationParsing(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -190,6 +193,7 @@ reconcile:
 }
 
 func TestDurationDecodeError(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -209,6 +213,7 @@ reconcile:
 }
 
 func TestDurationInvalid(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -225,6 +230,7 @@ reconcile:
 }
 
 func TestValidationInvalidURL(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -242,6 +248,7 @@ targets:
 }
 
 func TestValidationFTPURL(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -259,6 +266,7 @@ targets:
 }
 
 func TestValidationURLNoHost(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -273,6 +281,7 @@ targets:
 }
 
 func TestValidationInvalidDomain(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -292,6 +301,7 @@ deny:
 }
 
 func TestValidationInvalidCIDR(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -312,6 +322,7 @@ clients:
 }
 
 func TestValidationMissingGroupReference(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -334,6 +345,7 @@ adlists:
 }
 
 func TestValidationDuplicateAdlistURL(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -354,6 +366,7 @@ adlists:
 }
 
 func TestValidationDuplicateDenyDomain(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -374,6 +387,7 @@ deny:
 }
 
 func TestValidationDuplicateGroupName(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -394,6 +408,7 @@ groups:
 }
 
 func TestDefaults(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -423,6 +438,7 @@ targets:
 }
 
 func TestValidationNoTargets(t *testing.T) {
+	t.Parallel()
 	cfg := `
 groups:
   - name: test
@@ -438,6 +454,7 @@ groups:
 }
 
 func TestValidationInvalidMode(t *testing.T) {
+	t.Parallel()
 	cfg := `
 mode: banana
 targets:
@@ -456,6 +473,7 @@ targets:
 }
 
 func TestValidationMissingTargetName(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - url: http://localhost:80
@@ -472,6 +490,7 @@ targets:
 }
 
 func TestValidationMissingTargetURL(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -488,6 +507,7 @@ targets:
 }
 
 func TestValidationMissingTargetPassword(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -504,6 +524,7 @@ targets:
 }
 
 func TestValidationGravityScheduleFields(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -523,6 +544,7 @@ targets:
 }
 
 func TestValidationSyncModeRequiresRole(t *testing.T) {
+	t.Parallel()
 	cfg := `
 mode: sync
 targets:
@@ -548,6 +570,7 @@ sync:
 }
 
 func TestValidationSyncModeInvalidRole(t *testing.T) {
+	t.Parallel()
 	cfg := `
 mode: sync
 targets:
@@ -574,6 +597,7 @@ sync:
 }
 
 func TestValidationSyncNoPrimary(t *testing.T) {
+	t.Parallel()
 	cfg := `
 mode: sync
 targets:
@@ -597,6 +621,7 @@ sync:
 }
 
 func TestValidationSyncMultiplePrimaries(t *testing.T) {
+	t.Parallel()
 	cfg := `
 mode: sync
 targets:
@@ -620,6 +645,7 @@ sync:
 }
 
 func TestValidationSyncMissingPrimaryField(t *testing.T) {
+	t.Parallel()
 	cfg := `
 mode: sync
 targets:
@@ -645,6 +671,7 @@ sync:
 }
 
 func TestValidationSyncPrimaryPointsToReplica(t *testing.T) {
+	t.Parallel()
 	cfg := `
 mode: sync
 targets:
@@ -671,6 +698,7 @@ sync:
 }
 
 func TestValidationSyncPrimaryMismatch(t *testing.T) {
+	t.Parallel()
 	cfg := `
 mode: sync
 targets:
@@ -697,6 +725,7 @@ sync:
 }
 
 func TestValidationSyncNoResources(t *testing.T) {
+	t.Parallel()
 	cfg := `
 mode: sync
 targets:
@@ -723,6 +752,7 @@ sync:
 }
 
 func TestValidationSyncInvalidResource(t *testing.T) {
+	t.Parallel()
 	cfg := `
 mode: sync
 targets:
@@ -749,6 +779,7 @@ sync:
 }
 
 func TestValidationSyncModeValid(t *testing.T) {
+	t.Parallel()
 	cfg := `
 mode: sync
 targets:
@@ -772,6 +803,7 @@ sync:
 }
 
 func TestValidationEmptyGroupName(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -788,6 +820,7 @@ groups:
 }
 
 func TestValidationEmptyAdlistURL(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -804,6 +837,7 @@ adlists:
 }
 
 func TestValidationEmptyDenyDomain(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -820,6 +854,7 @@ deny:
 }
 
 func TestValidationInvalidAllowDomain(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -836,6 +871,7 @@ allow:
 }
 
 func TestValidationDuplicateAllowDomain(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -856,6 +892,7 @@ allow:
 }
 
 func TestValidationLocalDNSInvalidIP(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -876,6 +913,7 @@ local_dns:
 }
 
 func TestValidationLocalDNSInvalidDomain(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -893,6 +931,7 @@ local_dns:
 }
 
 func TestValidationClientEmptyMatch(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -912,6 +951,7 @@ clients:
 }
 
 func TestValidationClientUndefinedGroup(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -932,6 +972,7 @@ clients:
 }
 
 func TestLoadInvalidYAML(t *testing.T) {
+	t.Parallel()
 	path := writeTestConfig(t, "{{{{invalid yaml")
 	_, _, err := Load(path)
 	if err == nil {
@@ -940,6 +981,7 @@ func TestLoadInvalidYAML(t *testing.T) {
 }
 
 func TestLoadMissingFile(t *testing.T) {
+	t.Parallel()
 	_, _, err := Load("/nonexistent/path/config.yml")
 	if err == nil {
 		t.Fatal("expected error for missing file")
@@ -947,6 +989,7 @@ func TestLoadMissingFile(t *testing.T) {
 }
 
 func TestDefaultSyncInterval(t *testing.T) {
+	t.Parallel()
 	cfg := `
 mode: sync
 targets:
@@ -973,6 +1016,7 @@ sync:
 }
 
 func TestClientWithPlainIP(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -990,6 +1034,7 @@ clients:
 }
 
 func TestLocalDNSPurgeDefault(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1007,6 +1052,7 @@ targets:
 }
 
 func TestLocalDNSPurgeExplicitTrue(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1026,6 +1072,7 @@ reconcile:
 }
 
 func TestNegativeReconcileInterval(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1045,6 +1092,7 @@ reconcile:
 }
 
 func TestSubMinimumReconcileInterval(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1064,6 +1112,7 @@ reconcile:
 }
 
 func TestSubMinimumScrapeInterval(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1083,6 +1132,7 @@ metrics:
 }
 
 func TestSubMinimumNewDomainsInterval(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1102,6 +1152,7 @@ metrics:
 }
 
 func TestDefaultNewDomainsIntervalPassValidation(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1119,6 +1170,7 @@ targets:
 }
 
 func TestNewDomainsToggleDefaultsEnabled(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1136,6 +1188,7 @@ targets:
 }
 
 func TestNewDomainsToggleCanBeDisabled(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1156,6 +1209,7 @@ metrics:
 }
 
 func TestValidIntervalsPass(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1174,6 +1228,7 @@ metrics:
 }
 
 func TestDefaultIntervalPassValidation(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1196,6 +1251,7 @@ targets:
 }
 
 func TestDenyKindDefault(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1215,6 +1271,7 @@ deny:
 }
 
 func TestDenyKindRegex(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1232,6 +1289,7 @@ deny:
 }
 
 func TestDenyKindInvalid(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1252,6 +1310,7 @@ deny:
 }
 
 func TestDenyRegexInvalidPattern(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1272,6 +1331,7 @@ deny:
 }
 
 func TestCNAMEValid(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1295,6 +1355,7 @@ cname:
 }
 
 func TestCNAMEEmptyDomain(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1315,6 +1376,7 @@ cname:
 }
 
 func TestCNAMEEmptyTarget(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1335,6 +1397,7 @@ cname:
 }
 
 func TestCNAMEPurgeDefault(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1352,6 +1415,7 @@ targets:
 }
 
 func TestLogLevelDefault(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1372,6 +1436,7 @@ targets:
 }
 
 func TestLogLevelValid(t *testing.T) {
+	t.Parallel()
 	for _, level := range []string{"debug", "info", "warn", "error"} {
 		cfg := `
 targets:
@@ -1389,6 +1454,7 @@ log_level: ` + level + `
 }
 
 func TestLogLevelInvalid(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1407,6 +1473,7 @@ log_level: trace
 }
 
 func TestLogFormatInvalid(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1425,6 +1492,7 @@ log_format: xml
 }
 
 func TestAPIConfigDefaults(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1446,6 +1514,7 @@ targets:
 }
 
 func TestAPIConfigExplicit(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1470,6 +1539,7 @@ targets:
 }
 
 func TestAPIConfigNegativeTimeout(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1489,6 +1559,7 @@ targets:
 }
 
 func TestAPIConfigNegativeMaxConcurrent(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1508,6 +1579,7 @@ targets:
 }
 
 func TestSyncLocalDNSPurge(t *testing.T) {
+	t.Parallel()
 	base := `
 mode: sync
 targets:
@@ -1546,6 +1618,7 @@ sync:
 }
 
 func TestDiff(t *testing.T) {
+	t.Parallel()
 	old := &Config{
 		Mode:    ModeSync,
 		Sync:    SyncConfig{Interval: Duration{5 * time.Minute}},
@@ -1567,6 +1640,7 @@ func TestDiff(t *testing.T) {
 }
 
 func TestTargetLogValueOmitsPassword(t *testing.T) {
+	t.Parallel()
 	tg := Target{Name: "pi", URL: "http://10.0.0.2:8080", Password: "s3cret", Role: "replica"}
 	var buf bytes.Buffer
 	slog.New(slog.NewTextHandler(&buf, nil)).Info("x", "target", tg)
@@ -1580,6 +1654,7 @@ func TestTargetLogValueOmitsPassword(t *testing.T) {
 }
 
 func TestExcludeWarningsCollected(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: pi
@@ -1602,6 +1677,7 @@ targets:
 }
 
 func TestValidationDuplicateAllowlistURL(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1622,6 +1698,7 @@ allowlists:
 }
 
 func TestValidationAllowlistUndefinedGroup(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1642,6 +1719,7 @@ allowlists:
 }
 
 func TestValidationGroupNameCRLF(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1661,6 +1739,7 @@ groups:
 }
 
 func TestValidationGroupNameNull(t *testing.T) {
+	t.Parallel()
 	cfg := "targets:\n  - name: test\n    url: http://localhost:80\n    password: test\ngroups:\n  - name: \"bad\\x00group\"\n"
 	path := writeTestConfig(t, cfg)
 	_, _, err := Load(path)
@@ -1673,6 +1752,7 @@ func TestValidationGroupNameNull(t *testing.T) {
 }
 
 func TestValidationTopStatsCountTooHigh(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1692,6 +1772,7 @@ metrics:
 }
 
 func TestValidationHistoryIntervalTooShort(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1711,6 +1792,7 @@ metrics:
 }
 
 func TestNewTogglesDefaultDisabled(t *testing.T) {
+	t.Parallel()
 	var ct CollectorToggles
 	for _, name := range []string{"top_domains", "top_clients", "history", "system"} {
 		if ct.IsEnabled(name) {
@@ -1720,6 +1802,7 @@ func TestNewTogglesDefaultDisabled(t *testing.T) {
 }
 
 func TestNewTogglesExplicitlyEnabled(t *testing.T) {
+	t.Parallel()
 	tr := true
 	ct := CollectorToggles{
 		TopDomains: &tr,
@@ -1735,6 +1818,7 @@ func TestNewTogglesExplicitlyEnabled(t *testing.T) {
 }
 
 func TestDefaultTopStatsCount(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1752,6 +1836,7 @@ targets:
 }
 
 func TestDefaultHistoryInterval(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test
@@ -1769,6 +1854,7 @@ targets:
 }
 
 func TestAllowlistsInResolvedTarget(t *testing.T) {
+	t.Parallel()
 	cfg := `
 targets:
   - name: test

@@ -9,6 +9,7 @@ import (
 )
 
 func TestSetLevelAppliesToExistingLoggers(t *testing.T) {
+	t.Parallel()
 	prev := slog.Default()
 	t.Cleanup(func() { slog.SetDefault(prev) })
 
@@ -30,6 +31,7 @@ func TestSetLevelAppliesToExistingLoggers(t *testing.T) {
 }
 
 func TestSetupJSON(t *testing.T) {
+	t.Parallel()
 	prev := slog.Default()
 	t.Cleanup(func() { slog.SetDefault(prev) })
 
@@ -50,6 +52,7 @@ func TestSetupJSON(t *testing.T) {
 }
 
 func TestParseLevel(t *testing.T) {
+	t.Parallel()
 	for in, want := range map[string]slog.Level{"debug": slog.LevelDebug, "": slog.LevelInfo, "info": slog.LevelInfo, "warn": slog.LevelWarn, "error": slog.LevelError} {
 		got, err := ParseLevel(in)
 		if err != nil || got != want {

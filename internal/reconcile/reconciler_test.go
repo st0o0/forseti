@@ -245,6 +245,7 @@ func (m *mockAPI) DeleteCNAMERecord(domain, target string) error {
 // --- Diff function tests ---
 
 func TestDiffGroups(t *testing.T) {
+	t.Parallel()
 	t.Run("add new group", func(t *testing.T) {
 		diff := diffGroups(
 			[]config.Group{{Name: "kids"}, {Name: "work"}},
@@ -304,6 +305,7 @@ func TestDiffGroups(t *testing.T) {
 }
 
 func TestDiffDomains(t *testing.T) {
+	t.Parallel()
 	t.Run("add and delete deny domains", func(t *testing.T) {
 		diff := diffDomains(
 			[]config.DenyEntry{{Domain: "ads.com"}, {Domain: "new.com"}},
@@ -338,6 +340,7 @@ func TestDiffDomains(t *testing.T) {
 }
 
 func TestDiffAllowDomains(t *testing.T) {
+	t.Parallel()
 	t.Run("add new allow domain", func(t *testing.T) {
 		diff := diffAllowDomains(
 			[]config.AllowEntry{{Domain: "good.com"}},
@@ -387,6 +390,7 @@ func TestDiffAllowDomains(t *testing.T) {
 }
 
 func TestDiffDNS(t *testing.T) {
+	t.Parallel()
 	t.Run("add new DNS record", func(t *testing.T) {
 		diff := diffDNS(
 			[]config.LocalDNSEntry{{IP: "192.168.1.1", Domain: "router.local"}},
@@ -512,6 +516,7 @@ func TestDiffDNS(t *testing.T) {
 }
 
 func TestDiffClients(t *testing.T) {
+	t.Parallel()
 	t.Run("add new client", func(t *testing.T) {
 		diff := diffClients(
 			[]config.ClientEntry{{Match: "192.168.1.100"}},
@@ -600,6 +605,7 @@ func TestDiffClients(t *testing.T) {
 }
 
 func TestDiffAdlistsGroupDrift(t *testing.T) {
+	t.Parallel()
 	nameToID := map[string]int{"ads": 1, "tracking": 2}
 
 	t.Run("adlist with changed groups is update", func(t *testing.T) {
@@ -655,6 +661,7 @@ func TestDiffAdlistsGroupDrift(t *testing.T) {
 }
 
 func TestGroupsEqual(t *testing.T) {
+	t.Parallel()
 	t.Run("equal sorted", func(t *testing.T) {
 		if !groupsEqual([]int{1, 2, 3}, []int{1, 2, 3}) {
 			t.Error("should be equal")
@@ -693,6 +700,7 @@ func TestGroupsEqual(t *testing.T) {
 }
 
 func TestHasChangesWithUpdates(t *testing.T) {
+	t.Parallel()
 	d := ResourceDiff{Updates: []DiffEntry{{Key: "x"}}}
 	if !d.HasChanges() {
 		t.Error("should have changes when only updates present")
@@ -700,6 +708,7 @@ func TestHasChangesWithUpdates(t *testing.T) {
 }
 
 func TestApplyProcessesUpdates(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	mock.groups = []pihole.APIGroup{{ID: 1, Name: "ads", Comment: ""}, {ID: 2, Name: "tracking", Comment: ""}}
 	mock.adlists = []pihole.APIList{{ID: 42, Address: "https://example.com/list.txt", Comment: "[forseti]", Groups: []int{1}}}
@@ -735,6 +744,7 @@ func TestApplyProcessesUpdates(t *testing.T) {
 }
 
 func TestApplyUpdateErrors(t *testing.T) {
+	t.Parallel()
 	target := config.Target{Name: "test"}
 	marker := "[forseti]"
 
@@ -778,6 +788,7 @@ func TestApplyUpdateErrors(t *testing.T) {
 // --- Helper function tests ---
 
 func TestBuildGroupNameToID(t *testing.T) {
+	t.Parallel()
 	t.Run("maps names to IDs", func(t *testing.T) {
 		m := buildGroupNameToID([]pihole.APIGroup{
 			{ID: 1, Name: "Kids"},
@@ -800,6 +811,7 @@ func TestBuildGroupNameToID(t *testing.T) {
 }
 
 func TestCollectKeys(t *testing.T) {
+	t.Parallel()
 	t.Run("collects keys", func(t *testing.T) {
 		keys := collectKeys([]DiffEntry{
 			{Key: "a"},
@@ -819,6 +831,7 @@ func TestCollectKeys(t *testing.T) {
 }
 
 func TestFindAdlistByURL(t *testing.T) {
+	t.Parallel()
 	adlists := []config.Adlist{
 		{URL: "https://a.com/list.txt", Comment: "A"},
 		{URL: "https://b.com/list.txt", Comment: "B"},
@@ -840,6 +853,7 @@ func TestFindAdlistByURL(t *testing.T) {
 }
 
 func TestFindClientByMatch(t *testing.T) {
+	t.Parallel()
 	clients := []config.ClientEntry{
 		{Match: "192.168.1.1", Comment: "router"},
 		{Match: "192.168.1.2", Comment: "desktop"},
@@ -861,6 +875,7 @@ func TestFindClientByMatch(t *testing.T) {
 }
 
 func TestResolveGroupIDs(t *testing.T) {
+	t.Parallel()
 	nameToID := map[string]int{
 		"kids": 1,
 		"work": 2,
@@ -889,6 +904,7 @@ func TestResolveGroupIDs(t *testing.T) {
 }
 
 func TestResourceDiffHasChanges(t *testing.T) {
+	t.Parallel()
 	t.Run("no changes", func(t *testing.T) {
 		d := ResourceDiff{Unchanged: 5}
 		if d.HasChanges() {
@@ -914,6 +930,7 @@ func TestResourceDiffHasChanges(t *testing.T) {
 // --- Plan error path tests ---
 
 func TestPlanListErrors(t *testing.T) {
+	t.Parallel()
 	cfg := &config.Config{}
 	target := config.Target{Name: "test"}
 	marker := "[forseti]"
@@ -976,6 +993,7 @@ func TestPlanListErrors(t *testing.T) {
 // --- Apply comprehensive tests ---
 
 func TestThreeWayDiff(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	mock.adlists = []pihole.APIList{
 		{ID: 1, Address: "A", Comment: "[forseti]"},
@@ -1010,6 +1028,7 @@ func TestThreeWayDiff(t *testing.T) {
 }
 
 func TestReconcileOrdering(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 
 	cfg := &config.Config{
@@ -1035,6 +1054,7 @@ func TestReconcileOrdering(t *testing.T) {
 }
 
 func TestGravityOnlyOnAdlistChanges(t *testing.T) {
+	t.Parallel()
 	t.Run("adlist changes set NeedsGravity", func(t *testing.T) {
 		mock := newMockAPI()
 		cfg := &config.Config{
@@ -1065,6 +1085,7 @@ func TestGravityOnlyOnAdlistChanges(t *testing.T) {
 }
 
 func TestNeedsGravityPhantomDeletes(t *testing.T) {
+	t.Parallel()
 	target := config.Target{Name: "test"}
 	marker := "[forseti]"
 	notFound := &pihole.APIError{StatusCode: 404, Message: "not found"}
@@ -1120,6 +1141,7 @@ func TestNeedsGravityPhantomDeletes(t *testing.T) {
 }
 
 func TestMultiTargetIndependentFailure(t *testing.T) {
+	t.Parallel()
 	failMock := newMockAPI()
 	failMock.listGroupsErr = errors.New("connection refused")
 
@@ -1143,6 +1165,7 @@ func TestMultiTargetIndependentFailure(t *testing.T) {
 }
 
 func TestApplyListErrors(t *testing.T) {
+	t.Parallel()
 	cfg := &config.Config{}
 	target := config.Target{Name: "test"}
 	marker := "[forseti]"
@@ -1203,6 +1226,7 @@ func TestApplyListErrors(t *testing.T) {
 }
 
 func TestApplyCreateErrors(t *testing.T) {
+	t.Parallel()
 	target := config.Target{Name: "test"}
 	marker := "[forseti]"
 
@@ -1302,6 +1326,7 @@ func TestApplyCreateErrors(t *testing.T) {
 }
 
 func TestApplyDeleteErrors(t *testing.T) {
+	t.Parallel()
 	target := config.Target{Name: "test"}
 	marker := "[forseti]"
 
@@ -1391,6 +1416,7 @@ func TestApplyDeleteErrors(t *testing.T) {
 }
 
 func TestApplyDelete404IsIdempotent(t *testing.T) {
+	t.Parallel()
 	target := config.Target{Name: "test"}
 	marker := "[forseti]"
 	notFound := &pihole.APIError{StatusCode: 404, Message: "not found"}
@@ -1467,6 +1493,7 @@ func TestApplyDelete404IsIdempotent(t *testing.T) {
 }
 
 func TestRetryListTransientSuccess(t *testing.T) {
+	t.Parallel()
 	orig := retryBackoffs
 	retryBackoffs = []time.Duration{0, 0, 0}
 	defer func() { retryBackoffs = orig }()
@@ -1503,6 +1530,7 @@ func TestRetryListTransientSuccess(t *testing.T) {
 }
 
 func TestRetryListTransientExhausted(t *testing.T) {
+	t.Parallel()
 	orig := retryBackoffs
 	retryBackoffs = []time.Duration{0, 0, 0}
 	defer func() { retryBackoffs = orig }()
@@ -1531,6 +1559,7 @@ func TestRetryListTransientExhausted(t *testing.T) {
 }
 
 func TestRetryListNonTransientNoRetry(t *testing.T) {
+	t.Parallel()
 	orig := retryBackoffs
 	retryBackoffs = []time.Duration{0, 0, 0}
 	defer func() { retryBackoffs = orig }()
@@ -1571,6 +1600,7 @@ func (r *retryMockAPI) ListGroups() ([]pihole.APIGroup, error) {
 }
 
 func TestRetryWriteTransientSuccess(t *testing.T) {
+	t.Parallel()
 	orig := retryBackoffs
 	retryBackoffs = []time.Duration{0, 0, 0}
 	defer func() { retryBackoffs = orig }()
@@ -1599,6 +1629,7 @@ func TestRetryWriteTransientSuccess(t *testing.T) {
 }
 
 func TestRetryWriteNonTransientNoRetry(t *testing.T) {
+	t.Parallel()
 	orig := retryBackoffs
 	retryBackoffs = []time.Duration{0, 0, 0}
 	defer func() { retryBackoffs = orig }()
@@ -1621,6 +1652,7 @@ func TestRetryWriteNonTransientNoRetry(t *testing.T) {
 }
 
 func TestApplyFullReconcile(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	mock.groups = []pihole.APIGroup{{ID: 1, Name: "existing", Comment: ""}}
 	mock.adlists = []pihole.APIList{{ID: 1, Address: "http://keep.com/l.txt", Comment: ""}}
@@ -1664,6 +1696,7 @@ func TestApplyFullReconcile(t *testing.T) {
 }
 
 func TestApplyPassesUserComment(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	marker := "[forseti]"
 
@@ -1698,6 +1731,7 @@ func TestApplyPassesUserComment(t *testing.T) {
 }
 
 func TestApplyPassesUserCommentEmpty(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	marker := "[forseti]"
 
@@ -1721,6 +1755,7 @@ func TestApplyPassesUserCommentEmpty(t *testing.T) {
 }
 
 func TestPlanNeedsGravity(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	cfg := &config.Config{
 		Adlists: []config.Adlist{{URL: "http://new.com/l.txt"}},
@@ -1736,6 +1771,7 @@ func TestPlanNeedsGravity(t *testing.T) {
 }
 
 func TestPlanNoGravityOnDomainChanges(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	cfg := &config.Config{
 		Deny: []config.DenyEntry{{Domain: "ads.com"}},
@@ -1751,6 +1787,7 @@ func TestPlanNoGravityOnDomainChanges(t *testing.T) {
 }
 
 func TestPlanMixedExactAndRegexDeny(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	mock.domains["deny/exact"] = []pihole.APIDomain{
 		{ID: 1, Domain: "existing.com", Comment: "[forseti]"},
@@ -1778,6 +1815,7 @@ func TestPlanMixedExactAndRegexDeny(t *testing.T) {
 }
 
 func TestPlanRegexPerKindIsolation(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	mock.domains["deny/exact"] = []pihole.APIDomain{
 		{ID: 1, Domain: "ads.com", Comment: "[forseti]"},
@@ -1806,6 +1844,7 @@ func TestPlanRegexPerKindIsolation(t *testing.T) {
 }
 
 func TestApplyRegexDomain(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	cfg := &config.Config{
 		Deny: []config.DenyEntry{
@@ -1829,6 +1868,7 @@ func TestApplyRegexDomain(t *testing.T) {
 }
 
 func TestApplyDeletesManagedRegex(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	mock.domains["deny/regex"] = []pihole.APIDomain{
 		{ID: 5, Domain: "(^|\\.)old\\.", Comment: "[forseti]"},
@@ -1852,6 +1892,7 @@ func TestApplyDeletesManagedRegex(t *testing.T) {
 }
 
 func TestDiffCNAME(t *testing.T) {
+	t.Parallel()
 	t.Run("add new CNAME", func(t *testing.T) {
 		diff := diffCNAME(
 			[]config.CNAMEEntry{{Domain: "app.example.com", Target: "server.example.com"}},
@@ -1933,6 +1974,7 @@ func TestDiffCNAME(t *testing.T) {
 }
 
 func TestApplyCNAME(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	mock.cnameRecords = []pihole.APICNAMERecord{
 		{Domain: "existing.example.com", Target: "target.example.com"},
@@ -1957,6 +1999,7 @@ func TestApplyCNAME(t *testing.T) {
 }
 
 func TestApplyCNAMEPurge(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	mock.cnameRecords = []pihole.APICNAMERecord{
 		{Domain: "stale.example.com", Target: "old.example.com"},
@@ -1976,6 +2019,7 @@ func TestApplyCNAMEPurge(t *testing.T) {
 }
 
 func TestDiffAdlistsCommentMismatch(t *testing.T) {
+	t.Parallel()
 	nameToID := map[string]int{"default": 0}
 	diff := diffAdlists(
 		[]config.Adlist{{URL: "https://example.com/list.txt", Groups: []string{"default"}}},
@@ -1989,6 +2033,7 @@ func TestDiffAdlistsCommentMismatch(t *testing.T) {
 }
 
 func TestDiffDomainsCommentMismatch(t *testing.T) {
+	t.Parallel()
 	diff := diffDomains(
 		[]config.DenyEntry{{Domain: "ads.com"}},
 		[]pihole.APIDomain{{ID: 1, Domain: "ads.com", Comment: "old comment"}},
@@ -2000,6 +2045,7 @@ func TestDiffDomainsCommentMismatch(t *testing.T) {
 }
 
 func TestDiffAllowDomainsCommentMismatch(t *testing.T) {
+	t.Parallel()
 	diff := diffAllowDomains(
 		[]config.AllowEntry{{Domain: "safe.com"}},
 		[]pihole.APIDomain{{ID: 1, Domain: "safe.com", Comment: "manually added"}},
@@ -2011,6 +2057,7 @@ func TestDiffAllowDomainsCommentMismatch(t *testing.T) {
 }
 
 func TestDiffClientsCommentMismatch(t *testing.T) {
+	t.Parallel()
 	nameToID := map[string]int{"default": 0}
 	diff := diffClients(
 		[]config.ClientEntry{{Match: "192.168.1.0/24", Groups: []string{"default"}}},
@@ -2026,6 +2073,7 @@ func TestDiffClientsCommentMismatch(t *testing.T) {
 // --- Allowlist diff tests ---
 
 func TestDiffAllowlists(t *testing.T) {
+	t.Parallel()
 	nameToID := map[string]int{"ads": 1, "tracking": 2}
 
 	t.Run("add new allowlist", func(t *testing.T) {
@@ -2108,6 +2156,7 @@ func TestDiffAllowlists(t *testing.T) {
 }
 
 func TestApplyAllowlists(t *testing.T) {
+	t.Parallel()
 	t.Run("adds creates and triggers gravity", func(t *testing.T) {
 		mock := newMockAPI()
 		mock.groups = []pihole.APIGroup{{ID: 1, Name: "ads"}}
@@ -2195,6 +2244,7 @@ func TestApplyAllowlists(t *testing.T) {
 }
 
 func TestPlanIncludesAllowlists(t *testing.T) {
+	t.Parallel()
 	mock := newMockAPI()
 	mock.groups = []pihole.APIGroup{{ID: 1, Name: "ads"}}
 

@@ -36,6 +36,7 @@ func intPtr(v int) *int    { return &v }
 func boolPtr(v bool) *bool { return &v }
 
 func TestDiffSettings_NoSettings(t *testing.T) {
+	t.Parallel()
 	api := &mockSettingsAPI{config: map[string]any{}}
 	s := config.Settings{}
 
@@ -49,6 +50,7 @@ func TestDiffSettings_NoSettings(t *testing.T) {
 }
 
 func TestDiffSettings_OneChange(t *testing.T) {
+	t.Parallel()
 	api := &mockSettingsAPI{
 		config: map[string]any{
 			"dns": map[string]any{
@@ -81,6 +83,7 @@ func TestDiffSettings_OneChange(t *testing.T) {
 }
 
 func TestDiffSettings_AllMatch(t *testing.T) {
+	t.Parallel()
 	api := &mockSettingsAPI{
 		config: map[string]any{
 			"dns": map[string]any{
@@ -108,6 +111,7 @@ func TestDiffSettings_AllMatch(t *testing.T) {
 }
 
 func TestDiffSettings_MultipleChanges(t *testing.T) {
+	t.Parallel()
 	api := &mockSettingsAPI{
 		config: map[string]any{
 			"dns": map[string]any{
@@ -143,6 +147,7 @@ func TestDiffSettings_MultipleChanges(t *testing.T) {
 }
 
 func TestApplySettings_AppliesChanges(t *testing.T) {
+	t.Parallel()
 	api := &mockSettingsAPI{
 		config: map[string]any{
 			"dns": map[string]any{
@@ -176,6 +181,7 @@ func TestApplySettings_AppliesChanges(t *testing.T) {
 }
 
 func TestApplySettings_NoChanges(t *testing.T) {
+	t.Parallel()
 	api := &mockSettingsAPI{
 		config: map[string]any{
 			"dns": map[string]any{
@@ -206,6 +212,7 @@ func TestApplySettings_NoChanges(t *testing.T) {
 }
 
 func TestDiffSettings_GetConfigError(t *testing.T) {
+	t.Parallel()
 	api := &mockSettingsAPI{
 		configErr: fmt.Errorf("connection refused"),
 	}
@@ -224,6 +231,7 @@ func TestDiffSettings_GetConfigError(t *testing.T) {
 }
 
 func TestBuildDesiredSettingsList_NewDNSFields(t *testing.T) {
+	t.Parallel()
 	s := &config.Settings{
 		DNS: config.DNSSettings{
 			Port:          intPtr(5353),
@@ -276,6 +284,7 @@ func TestBuildDesiredSettingsList_NewDNSFields(t *testing.T) {
 }
 
 func TestBuildDesiredSettingsList_DHCPFields(t *testing.T) {
+	t.Parallel()
 	s := &config.Settings{
 		DHCP: config.DHCPSettings{
 			Active:      boolPtr(true),
@@ -313,6 +322,7 @@ func TestBuildDesiredSettingsList_DHCPFields(t *testing.T) {
 }
 
 func TestBuildDesiredSettingsList_MiscAndWebserver(t *testing.T) {
+	t.Parallel()
 	s := &config.Settings{
 		Webserver: config.WebserverSettings{Port: intPtr(8080)},
 		Misc: config.MiscSettings{
@@ -344,6 +354,7 @@ func TestBuildDesiredSettingsList_MiscAndWebserver(t *testing.T) {
 }
 
 func TestBuildDesiredSettingsList_BlockingNewFields(t *testing.T) {
+	t.Parallel()
 	s := &config.Settings{
 		Blocking: config.BlockingSettings{
 			Active: boolPtr(true),
@@ -366,6 +377,7 @@ func TestBuildDesiredSettingsList_BlockingNewFields(t *testing.T) {
 }
 
 func TestBuildDesiredSettingsList_BoolFieldsProduceBools(t *testing.T) {
+	t.Parallel()
 	s := &config.Settings{
 		DNS: config.DNSSettings{
 			Cache: config.CacheSettings{
@@ -435,6 +447,7 @@ func TestBuildDesiredSettingsList_BoolFieldsProduceBools(t *testing.T) {
 }
 
 func TestBuildDesiredSettingsList_OptimizerMapping(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		name     string
 		input    bool
@@ -465,6 +478,7 @@ func TestBuildDesiredSettingsList_OptimizerMapping(t *testing.T) {
 }
 
 func TestSettingsNeedUpdate(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		name     string
 		a, b     any
@@ -499,6 +513,7 @@ func TestSettingsNeedUpdate(t *testing.T) {
 }
 
 func TestDiffSettings_Float64MatchesCoercedInt(t *testing.T) {
+	t.Parallel()
 	api := &mockSettingsAPI{
 		config: map[string]any{
 			"dns": map[string]any{
@@ -544,6 +559,7 @@ func (m *mockSettingsAPIPerCall) PatchConfig(path string, value any) error {
 }
 
 func TestApplySettings_PartialFailureContinues(t *testing.T) {
+	t.Parallel()
 	api := &mockSettingsAPIPerCall{
 		config: map[string]any{
 			"dns": map[string]any{
@@ -588,6 +604,7 @@ func TestApplySettings_PartialFailureContinues(t *testing.T) {
 }
 
 func TestApplySettings_PatchError(t *testing.T) {
+	t.Parallel()
 	api := &mockSettingsAPI{
 		config: map[string]any{
 			"dns": map[string]any{

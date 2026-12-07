@@ -16,6 +16,7 @@ import (
 )
 
 func TestNewServerRegistration(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	if s == nil {
 		t.Fatal("NewServer returned nil")
@@ -41,6 +42,7 @@ func TestNewServerRegistration(t *testing.T) {
 }
 
 func TestRecordReconcile(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	s.RecordReconcile(ReconcileResult{
@@ -81,6 +83,7 @@ func TestRecordReconcile(t *testing.T) {
 }
 
 func TestUpdateStats(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	s.UpdateStats("pihole-test", &pihole.Stats{
@@ -169,6 +172,7 @@ func TestUpdateStats(t *testing.T) {
 }
 
 func TestUpdateBlockingStatus(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	s.UpdateBlockingStatus("pihole-test", true)
@@ -188,6 +192,7 @@ func TestUpdateBlockingStatus(t *testing.T) {
 }
 
 func TestUpdateUpstreams(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	s.UpdateUpstreams("pihole-test", []pihole.UpstreamStats{
@@ -217,6 +222,7 @@ func TestUpdateUpstreams(t *testing.T) {
 }
 
 func TestSetNewBlockedDomains24h(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	s.SetNewBlockedDomains24h("pihole-test", 3)
@@ -230,6 +236,7 @@ func TestSetNewBlockedDomains24h(t *testing.T) {
 }
 
 func TestNewBlockedDomains24hDisabledByToggle(t *testing.T) {
+	t.Parallel()
 	disabled := false
 	s := NewServer(0, "/metrics", config.CollectorToggles{NewDomains: &disabled})
 
@@ -252,6 +259,7 @@ func TestNewBlockedDomains24hDisabledByToggle(t *testing.T) {
 }
 
 func TestNewBlockedDomains24hNoDomainLabel(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	s.SetNewBlockedDomains24h("pihole-test", 2)
 
@@ -274,6 +282,7 @@ func TestNewBlockedDomains24hNoDomainLabel(t *testing.T) {
 }
 
 func TestSetConfigMetrics(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	s.SetConfigMetrics(&config.Config{
@@ -294,6 +303,7 @@ func TestSetConfigMetrics(t *testing.T) {
 }
 
 func TestRecordReconcileError(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	s.RecordReconcile(ReconcileResult{
@@ -309,6 +319,7 @@ func TestRecordReconcileError(t *testing.T) {
 }
 
 func TestRecordReconcilePartial(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	s.MarkTargetReachable("pihole-partial")
 
@@ -334,6 +345,7 @@ func TestRecordReconcilePartial(t *testing.T) {
 }
 
 func TestRecordReconcileDoesNotTouchReachable(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	s.MarkTargetReachable("pihole-x")
 
@@ -348,6 +360,7 @@ func TestRecordReconcileDoesNotTouchReachable(t *testing.T) {
 }
 
 func TestGather(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	families, err := s.Gather()
 	if err != nil {
@@ -359,6 +372,7 @@ func TestGather(t *testing.T) {
 }
 
 func TestSetCollectFunc(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	called := false
 	s.SetCollectFunc(func(ctx context.Context) {
@@ -374,6 +388,7 @@ func TestSetCollectFunc(t *testing.T) {
 }
 
 func TestStartAndShutdown(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	errCh := make(chan error, 1)
@@ -396,6 +411,7 @@ func TestStartAndShutdown(t *testing.T) {
 }
 
 func TestScrapeCallsCollectFunc(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	called := false
 	s.SetCollectFunc(func(ctx context.Context) {
@@ -434,6 +450,7 @@ func TestScrapeCallsCollectFunc(t *testing.T) {
 }
 
 func TestScrapeWithoutCollectFunc(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
@@ -465,6 +482,7 @@ func TestScrapeWithoutCollectFunc(t *testing.T) {
 }
 
 func TestUpdateStatsStaleKeysCleanup(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	s.UpdateStats("t", &pihole.Stats{
@@ -494,6 +512,7 @@ func TestUpdateStatsStaleKeysCleanup(t *testing.T) {
 }
 
 func TestRecordGravityRun(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	s.RecordGravityRun("pihole-test", "scheduled", 5*time.Second, nil)
@@ -512,6 +531,7 @@ func TestRecordGravityRun(t *testing.T) {
 }
 
 func TestRecordGravityRunWithError(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	s.RecordGravityRun("pihole-test", "adlist_change", 1*time.Second, fmt.Errorf("failed"))
@@ -523,6 +543,7 @@ func TestRecordGravityRunWithError(t *testing.T) {
 }
 
 func TestMarkTargetUnreachable(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	s.MarkTargetUnreachable("pihole-down")
@@ -536,6 +557,7 @@ func TestMarkTargetUnreachable(t *testing.T) {
 }
 
 func TestObserveCollectorDuration(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	s.ObserveCollectorDuration(2 * time.Second)
 
@@ -555,6 +577,7 @@ func TestObserveCollectorDuration(t *testing.T) {
 }
 
 func TestRecordCollectorFetch(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	s.RecordCollectorFetch("pihole-test", "success")
 	s.RecordCollectorFetch("pihole-test", "error")
@@ -570,6 +593,7 @@ func TestRecordCollectorFetch(t *testing.T) {
 }
 
 func TestRecordCollectorCacheHit(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	s.RecordCollectorCacheHit("pihole-test")
 	s.RecordCollectorCacheHit("pihole-test")
@@ -581,6 +605,7 @@ func TestRecordCollectorCacheHit(t *testing.T) {
 }
 
 func TestRecordSessionReauth(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	s.RecordSessionReauth("pihole-test")
 
@@ -591,6 +616,7 @@ func TestRecordSessionReauth(t *testing.T) {
 }
 
 func TestSessionActiveGauge(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	s.IncSessionActive()
@@ -610,6 +636,7 @@ func TestSessionActiveGauge(t *testing.T) {
 }
 
 func TestSetBuildInfo(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 	s.SetBuildInfo("1.2.3", "config")
 
@@ -622,6 +649,7 @@ func TestSetBuildInfo(t *testing.T) {
 }
 
 func TestSplitUpstreamKey(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		key  string
 		want [3]string
@@ -639,6 +667,7 @@ func TestSplitUpstreamKey(t *testing.T) {
 }
 
 func TestUpdateUpstreamsStaleCleanup(t *testing.T) {
+	t.Parallel()
 	s := NewServer(0, "/metrics", config.CollectorToggles{})
 
 	s.UpdateUpstreams("pihole-test", []pihole.UpstreamStats{

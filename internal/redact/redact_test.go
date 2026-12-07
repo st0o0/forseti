@@ -6,6 +6,7 @@ import (
 )
 
 func TestURL(t *testing.T) {
+	t.Parallel()
 	tests := map[string]string{
 		"https://lists.example.org/x.txt?token=abc123":     "https://lists.example.org/x.txt?token=REDACTED",
 		"https://user:pw@host.example/list.txt":            "https://host.example/list.txt",
@@ -20,6 +21,7 @@ func TestURL(t *testing.T) {
 }
 
 func TestTextRedactsEmbeddedURLs(t *testing.T) {
+	t.Parallel()
 	in := `create adlist "https://lists.example.org/x.txt?token=abc123": pihole api 400`
 	got := Text(in)
 	if strings.Contains(got, "abc123") {
@@ -31,6 +33,7 @@ func TestTextRedactsEmbeddedURLs(t *testing.T) {
 }
 
 func TestTextCollapsesAndTruncates(t *testing.T) {
+	t.Parallel()
 	got := Text("line one\n\nline two " + strings.Repeat("x", 400))
 	if strings.Contains(got, "\n") {
 		t.Error("newlines not collapsed")

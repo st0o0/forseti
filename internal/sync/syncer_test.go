@@ -172,6 +172,7 @@ func makeSyncConfig(primaryURL, replicaURL string, resources []string) *config.C
 // === Group sync tests ===
 
 func TestSyncGroupsAddsFromPrimary(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		groups: []pihole.APIGroup{
@@ -203,6 +204,7 @@ func TestSyncGroupsAddsFromPrimary(t *testing.T) {
 }
 
 func TestSyncGroupsDeletesMarked(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		groups: []pihole.APIGroup{{ID: 1, Name: "default"}},
@@ -232,6 +234,7 @@ func TestSyncGroupsDeletesMarked(t *testing.T) {
 }
 
 func TestSyncSkipsNonMarkedForDelete(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		groups: []pihole.APIGroup{{ID: 1, Name: "default"}},
@@ -306,6 +309,7 @@ func newCreateFailServer(data testData) *httptest.Server {
 }
 
 func TestSyncGroupsCreateError(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		groups: []pihole.APIGroup{{ID: 1, Name: "new-group"}},
@@ -325,6 +329,7 @@ func TestSyncGroupsCreateError(t *testing.T) {
 }
 
 func TestSyncGroupsDeleteError(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		groups: []pihole.APIGroup{},
@@ -351,6 +356,7 @@ func TestSyncGroupsDeleteError(t *testing.T) {
 // === Adlist sync tests ===
 
 func TestSyncAdlistsAddsFromPrimary(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		adlists: []pihole.APIList{
@@ -382,6 +388,7 @@ func TestSyncAdlistsAddsFromPrimary(t *testing.T) {
 }
 
 func TestSyncAdlistsDeletesMarked(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		adlists: []pihole.APIList{},
@@ -410,6 +417,7 @@ func TestSyncAdlistsDeletesMarked(t *testing.T) {
 }
 
 func TestSyncAdlistsCreateError(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		adlists: []pihole.APIList{{ID: 1, Address: "https://new.com/list.txt"}},
@@ -429,6 +437,7 @@ func TestSyncAdlistsCreateError(t *testing.T) {
 }
 
 func TestSyncAdlistsDeleteError(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		adlists: []pihole.APIList{},
@@ -455,6 +464,7 @@ func TestSyncAdlistsDeleteError(t *testing.T) {
 // === Domain sync tests (deny & allow) ===
 
 func TestSyncDomainsAdds(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		deny: []pihole.APIDomain{
@@ -486,6 +496,7 @@ func TestSyncDomainsAdds(t *testing.T) {
 }
 
 func TestSyncDomainsDeletesMarked(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		deny: []pihole.APIDomain{},
@@ -514,6 +525,7 @@ func TestSyncDomainsDeletesMarked(t *testing.T) {
 }
 
 func TestSyncDomainsSkipsNonMarked(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		deny: []pihole.APIDomain{},
@@ -542,6 +554,7 @@ func TestSyncDomainsSkipsNonMarked(t *testing.T) {
 }
 
 func TestSyncAllowDomains(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		allow: []pihole.APIDomain{
@@ -570,6 +583,7 @@ func TestSyncAllowDomains(t *testing.T) {
 }
 
 func TestSyncDomainsCreateError(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		deny: []pihole.APIDomain{{ID: 1, Domain: "new.example.com", Enabled: true}},
@@ -589,6 +603,7 @@ func TestSyncDomainsCreateError(t *testing.T) {
 }
 
 func TestSyncDomainsDeleteError(t *testing.T) {
+	t.Parallel()
 	pool := session.NewPool()
 	defer pool.Close()
 
@@ -613,6 +628,7 @@ func TestSyncDomainsDeleteError(t *testing.T) {
 // === DNS sync tests ===
 
 func TestSyncDNSAdds(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		dns: []string{"192.168.1.1 router.local", "192.168.1.2 nas.local"},
@@ -639,6 +655,7 @@ func TestSyncDNSAdds(t *testing.T) {
 }
 
 func TestSyncDNSDeletes(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		dns: []string{},
@@ -665,6 +682,7 @@ func TestSyncDNSDeletes(t *testing.T) {
 }
 
 func TestSyncDNSAddError(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		dns: []string{"192.168.1.5 new.local"},
@@ -684,6 +702,7 @@ func TestSyncDNSAddError(t *testing.T) {
 }
 
 func TestSyncDNSDeleteError(t *testing.T) {
+	t.Parallel()
 	pool := session.NewPool()
 	defer pool.Close()
 
@@ -708,6 +727,7 @@ func TestSyncDNSDeleteError(t *testing.T) {
 // === Client sync tests ===
 
 func TestSyncClientsAdds(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		clients: []pihole.APIClient{
@@ -739,6 +759,7 @@ func TestSyncClientsAdds(t *testing.T) {
 }
 
 func TestSyncClientsDeletesMarked(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		clients: []pihole.APIClient{},
@@ -767,6 +788,7 @@ func TestSyncClientsDeletesMarked(t *testing.T) {
 }
 
 func TestSyncClientsSkipsNonMarked(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		clients: []pihole.APIClient{},
@@ -795,6 +817,7 @@ func TestSyncClientsSkipsNonMarked(t *testing.T) {
 }
 
 func TestSyncClientsCreateError(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		clients: []pihole.APIClient{{ID: 1, Client: "192.168.1.5"}},
@@ -814,6 +837,7 @@ func TestSyncClientsCreateError(t *testing.T) {
 }
 
 func TestSyncClientsDeleteError(t *testing.T) {
+	t.Parallel()
 	pool := session.NewPool()
 	defer pool.Close()
 
@@ -838,6 +862,7 @@ func TestSyncClientsDeleteError(t *testing.T) {
 // === SyncAll / getPrimary / load error paths ===
 
 func TestSyncAllNoChanges(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		groups: []pihole.APIGroup{{ID: 1, Name: "default"}},
@@ -867,6 +892,7 @@ func TestSyncAllNoChanges(t *testing.T) {
 }
 
 func TestSyncAllMultipleResources(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		groups:  []pihole.APIGroup{{ID: 1, Name: "default"}, {ID: 2, Name: "extra"}},
@@ -897,6 +923,7 @@ func TestSyncAllMultipleResources(t *testing.T) {
 }
 
 func TestGetPrimaryNotFound(t *testing.T) {
+	t.Parallel()
 	pool := session.NewPool()
 	defer pool.Close()
 
@@ -917,6 +944,7 @@ func TestGetPrimaryNotFound(t *testing.T) {
 }
 
 func TestSyncAllPrimaryUnreachable(t *testing.T) {
+	t.Parallel()
 	srv := newUnreachableServer()
 	defer srv.Close()
 
@@ -940,6 +968,7 @@ func TestSyncAllPrimaryUnreachable(t *testing.T) {
 }
 
 func TestSyncAllPrimaryLoadError(t *testing.T) {
+	t.Parallel()
 	primarySrv := newErrorServer("groups")
 	defer primarySrv.Close()
 
@@ -957,6 +986,7 @@ func TestSyncAllPrimaryLoadError(t *testing.T) {
 }
 
 func TestSyncReplicaSessionError(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		groups: []pihole.APIGroup{{ID: 1, Name: "default"}},
@@ -976,6 +1006,7 @@ func TestSyncReplicaSessionError(t *testing.T) {
 }
 
 func TestSyncReplicaLoadError(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		groups: []pihole.APIGroup{{ID: 1, Name: "default"}},
@@ -997,6 +1028,7 @@ func TestSyncReplicaLoadError(t *testing.T) {
 // === load() error paths for each resource ===
 
 func TestLoadGroupsError(t *testing.T) {
+	t.Parallel()
 	srv := newErrorServer("groups")
 	defer srv.Close()
 
@@ -1017,6 +1049,7 @@ func TestLoadGroupsError(t *testing.T) {
 }
 
 func TestLoadAdlistsError(t *testing.T) {
+	t.Parallel()
 	srv := newErrorServer("lists")
 	defer srv.Close()
 
@@ -1037,6 +1070,7 @@ func TestLoadAdlistsError(t *testing.T) {
 }
 
 func TestLoadDenyError(t *testing.T) {
+	t.Parallel()
 	srv := newErrorServer("domains/deny")
 	defer srv.Close()
 
@@ -1057,6 +1091,7 @@ func TestLoadDenyError(t *testing.T) {
 }
 
 func TestLoadAllowError(t *testing.T) {
+	t.Parallel()
 	srv := newErrorServer("domains/allow")
 	defer srv.Close()
 
@@ -1077,6 +1112,7 @@ func TestLoadAllowError(t *testing.T) {
 }
 
 func TestLoadDNSError(t *testing.T) {
+	t.Parallel()
 	srv := newErrorServer("config/dns/hosts")
 	defer srv.Close()
 
@@ -1097,6 +1133,7 @@ func TestLoadDNSError(t *testing.T) {
 }
 
 func TestLoadClientsError(t *testing.T) {
+	t.Parallel()
 	srv := newErrorServer("clients")
 	defer srv.Close()
 
@@ -1117,6 +1154,7 @@ func TestLoadClientsError(t *testing.T) {
 }
 
 func TestLoadAllResources(t *testing.T) {
+	t.Parallel()
 	counters := &testCounters{}
 	srv := newFullTestServer(testData{
 		groups:  []pihole.APIGroup{{ID: 1, Name: "default"}},
@@ -1167,6 +1205,7 @@ func TestLoadAllResources(t *testing.T) {
 }
 
 func TestSyncAllSkipsNonReplica(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		groups: []pihole.APIGroup{{ID: 1, Name: "default"}, {ID: 2, Name: "extra"}},
@@ -1193,6 +1232,7 @@ func TestSyncAllSkipsNonReplica(t *testing.T) {
 }
 
 func TestSyncGroupsCaseInsensitive(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		groups: []pihole.APIGroup{{ID: 1, Name: "MyGroup"}},
@@ -1219,6 +1259,7 @@ func TestSyncGroupsCaseInsensitive(t *testing.T) {
 }
 
 func TestSyncRegexDomainPropagation(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		denyRegex: []pihole.APIDomain{
@@ -1245,6 +1286,7 @@ func TestSyncRegexDomainPropagation(t *testing.T) {
 }
 
 func TestTranslateGroupIDs(t *testing.T) {
+	t.Parallel()
 	primaryIDToName := map[int]string{1: "default", 2: "ads", 3: "tracking"}
 	replicaNameToID := map[string]int{"default": 10, "ads": 20}
 
@@ -1278,6 +1320,7 @@ func TestTranslateGroupIDs(t *testing.T) {
 }
 
 func TestSyncRegexAndExactIndependent(t *testing.T) {
+	t.Parallel()
 	primaryCounters := &testCounters{}
 	primarySrv := newFullTestServer(testData{
 		deny: []pihole.APIDomain{

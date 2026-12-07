@@ -41,6 +41,7 @@ func skipIfNoPihole(t *testing.T) {
 }
 
 func TestIntegration_FullReconcileCycle(t *testing.T) {
+	t.Parallel()
 	skipIfNoPihole(t)
 
 	client := pihole.NewClient(piholeURL(), piholePassword(), 0)
@@ -84,6 +85,7 @@ func TestIntegration_FullReconcileCycle(t *testing.T) {
 }
 
 func TestIntegration_ReadinessGate(t *testing.T) {
+	t.Parallel()
 	skipIfNoPihole(t)
 
 	client := pihole.NewClient(piholeURL(), piholePassword(), 0)
@@ -116,6 +118,7 @@ func TestIntegration_ReadinessGate(t *testing.T) {
 }
 
 func TestIntegration_WorkerReconcile(t *testing.T) {
+	t.Parallel()
 	skipIfNoPihole(t)
 
 	pool := session.NewPool()
@@ -159,6 +162,7 @@ func TestIntegration_WorkerReconcile(t *testing.T) {
 }
 
 func TestIntegration_SettingsChange(t *testing.T) {
+	t.Parallel()
 	skipIfNoPihole(t)
 
 	client := pihole.NewClient(piholeURL(), piholePassword(), 0)
