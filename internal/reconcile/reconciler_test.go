@@ -1493,7 +1493,6 @@ func TestApplyDelete404IsIdempotent(t *testing.T) {
 }
 
 func TestRetryListTransientSuccess(t *testing.T) {
-	t.Parallel()
 	orig := retryBackoffs
 	retryBackoffs = []time.Duration{0, 0, 0}
 	defer func() { retryBackoffs = orig }()
@@ -1530,7 +1529,6 @@ func TestRetryListTransientSuccess(t *testing.T) {
 }
 
 func TestRetryListTransientExhausted(t *testing.T) {
-	t.Parallel()
 	orig := retryBackoffs
 	retryBackoffs = []time.Duration{0, 0, 0}
 	defer func() { retryBackoffs = orig }()
@@ -1559,7 +1557,6 @@ func TestRetryListTransientExhausted(t *testing.T) {
 }
 
 func TestRetryListNonTransientNoRetry(t *testing.T) {
-	t.Parallel()
 	orig := retryBackoffs
 	retryBackoffs = []time.Duration{0, 0, 0}
 	defer func() { retryBackoffs = orig }()
@@ -1600,7 +1597,6 @@ func (r *retryMockAPI) ListGroups() ([]pihole.APIGroup, error) {
 }
 
 func TestRetryWriteTransientSuccess(t *testing.T) {
-	t.Parallel()
 	orig := retryBackoffs
 	retryBackoffs = []time.Duration{0, 0, 0}
 	defer func() { retryBackoffs = orig }()
@@ -1629,7 +1625,6 @@ func TestRetryWriteTransientSuccess(t *testing.T) {
 }
 
 func TestRetryWriteNonTransientNoRetry(t *testing.T) {
-	t.Parallel()
 	orig := retryBackoffs
 	retryBackoffs = []time.Duration{0, 0, 0}
 	defer func() { retryBackoffs = orig }()
