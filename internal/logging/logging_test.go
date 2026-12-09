@@ -9,7 +9,6 @@ import (
 )
 
 func TestSetLevelAppliesToExistingLoggers(t *testing.T) {
-	t.Parallel()
 	prev := slog.Default()
 	t.Cleanup(func() { slog.SetDefault(prev) })
 
@@ -31,7 +30,6 @@ func TestSetLevelAppliesToExistingLoggers(t *testing.T) {
 }
 
 func TestSetupJSON(t *testing.T) {
-	t.Parallel()
 	prev := slog.Default()
 	t.Cleanup(func() { slog.SetDefault(prev) })
 
