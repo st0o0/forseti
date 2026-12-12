@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.3](https://github.com/st0o0/forseti/compare/v0.2.2...v0.2.3) (2026-12-12)
+
+
+### Bug Fixes
+
+* **logging:** remove t.Parallel from tests that mutate global slog state ([291649b](https://github.com/st0o0/forseti/commit/291649b8649fc29e5770bc31f118d9803143712e))
+* **reconcile:** remove t.Parallel from retry tests that mutate package state ([282427a](https://github.com/st0o0/forseti/commit/282427ac98d56b8efddb60e17f1a34d5de0922df))
+
 ## [0.2.2](https://github.com/st0o0/forseti/compare/v0.2.1...v0.2.2) (2026-12-04)
 
 
