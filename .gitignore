@@ -9,10 +9,11 @@ coverage/
 # Design docs (local only)
 docs/
 
-# Claude Code (skills and commands are tracked explicitly)
+# Claude Code (skills, commands and rules are tracked explicitly)
 .claude/*
 !.claude/skills/
 !.claude/commands/
+!.claude/rules/
 
 # Worktrees
 .worktrees/
